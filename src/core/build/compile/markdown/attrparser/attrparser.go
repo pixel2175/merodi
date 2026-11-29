@@ -21,13 +21,15 @@ type ext struct{}
 func (ext) Extend(m goldmark.Markdown) {
 	m.Parser().AddOptions(
 		parser.WithBlockParsers(
+			util.Prioritized(containerParser{}, 149),
 			util.Prioritized(wrapParser{}, 150),
 			util.Prioritized(lineParser{}, 151),
 		),
 		parser.WithInlineParsers(util.Prioritized(inline{}, 199)),
 		parser.WithASTTransformers(util.Prioritized(finish{}, 100)),
 	)
-	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(codeRenderer{}, 100)))
+	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(codeRenderer{}, 100),
+		util.Prioritized(containerRenderer{}, 100)))
 }
 
 var (
@@ -170,6 +172,13 @@ func (inline) Parse(parent ast.Node, r text.Reader, pc parser.Context) ast.Node 
 	}
 	if line[0] == '{' {
 		attrs, n, ok := attrsAt(line)
+		if ok && seg.Start > 0 && r.Source()[seg.Start-1] == ')' {
+			if last := parent.LastChild(); last != nil &&
+				(last.Kind() == ast.KindLink || last.Kind() == ast.KindImage) {
+				add(last, attrs)
+				return eat(n)
+			}
+		}
 		lines := parent.Lines()
 		if !ok || lines.Len() == 0 || seg.Stop != lines.At(lines.Len()-1).Stop ||
 			len(bytes.TrimSpace(line[n:])) != 0 {
@@ -258,6 +267,7 @@ func (finish) Transform(doc *ast.Document, _ text.Reader, _ parser.Context) {
 		}
 		p.RemoveChild(p, n)
 	}
+	unwrapTight(doc)
 }
 
 func spanTag(tag string, attrs parser.Attributes) ast.Node {
