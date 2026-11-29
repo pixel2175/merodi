@@ -1,10 +1,10 @@
 package compile
 
 import (
+	. "github.com/pixel2175/errs"
 	. "merodi/src/core/build/compile/jinja"
 	. "merodi/src/core/build/compile/markdown"
 	"merodi/src/core/state"
-	. "github.com/pixel2175/errs"
 )
 
 type Compile struct {
@@ -17,7 +17,7 @@ type Compile struct {
 func (self *Compile) Init() (err error) {
 	defer Catch(&err)
 
-	self.Jinja = JinjaEngine{Title: self.State.Config.Project.Description}
+	self.Jinja = JinjaEngine{Title: self.State.Config.Project.Name}
 	TryE(self.Jinja.Init(self.State.Config.Tree.Templates))
 
 	self.MD = Markdown{}
@@ -39,8 +39,9 @@ func (self *Compile) Run(mdfile string) (err error) {
 	self.ResolvePaths(mdfile)
 	self.readMarkdown()
 
-	doc := self.Convert()
+	self.Convert()
 	self.hook("before_write")
-	TryE(self.WriteDoc(doc))
+	TryE(self.WriteDoc(self.Build.Content))
+	self.hook("after_write")
 	return
 }
