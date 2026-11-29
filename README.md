@@ -24,7 +24,6 @@ The documentation website is built with Merodi. You can find its Markdown source
 
 ```bash
 make docs
-make docs-release
 make docs-clean
 ```
 
