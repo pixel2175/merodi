@@ -38,6 +38,9 @@ jobs:
       - name: Generate documentation
         run: make docs
 
+      - name: Disable Jekyll
+        run: touch docs/www/.nojekyll
+
       - name: Upload documentation
         uses: actions/upload-pages-artifact@v4
         with:
