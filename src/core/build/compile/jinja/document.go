@@ -18,8 +18,9 @@ type Page struct {
 }
 
 type Meta struct {
-	Name    string
-	Content string
+	Name     string
+	Property string
+	Content  string
 }
 
 type Tag struct {
@@ -77,11 +78,14 @@ func (self *JinjaEngine) parseDocument(p *parser.Parser, args *parser.Parser) (c
 
 func (self *JinjaEngine) parseMeta(p *parser.Parser, args *parser.Parser) (cs nodes.ControlStructure, err error) {
 	defer Catch(&err)
-	exprs := TryV(parseArgs(args, map[string]bool{"name": true, "content": true}))
+	exprs := TryV(parseArgs(args, map[string]bool{"name": true, "property": true, "content": true}))
 	return &Tag{p.Current(), func(r *exec.Renderer) {
 		m := Meta{}
 		if e, ok := exprs["name"]; ok {
 			m.Name = r.Eval(e).String()
+		}
+		if e, ok := exprs["property"]; ok {
+			m.Property = r.Eval(e).String()
 		}
 		if e, ok := exprs["content"]; ok {
 			m.Content = r.Eval(e).String()

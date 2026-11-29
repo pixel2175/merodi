@@ -2,11 +2,14 @@ package attrparser
 
 import (
 	"bytes"
+	"fmt"
 	"regexp"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
+	"github.com/yuin/goldmark/renderer"
+	"github.com/yuin/goldmark/renderer/html"
 	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
 )
@@ -24,6 +27,7 @@ func (ext) Extend(m goldmark.Markdown) {
 		parser.WithInlineParsers(util.Prioritized(inline{}, 199)),
 		parser.WithASTTransformers(util.Prioritized(finish{}, 100)),
 	)
+	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(codeRenderer{}, 100)))
 }
 
 var (
@@ -196,7 +200,8 @@ func (inline) Parse(parent ast.Node, r text.Reader, pc parser.Context) ast.Node 
 			return nil
 		}
 		pc.Set(stackKey, append(st, opener{pos + end, j - end - 1 + n, attrs}))
-		return eat(1)
+		r.Advance(1)
+		return spanTag("<span", attrs)
 	}
 
 	for len(st) > 0 && st[len(st)-1].end < pos {
@@ -205,8 +210,8 @@ func (inline) Parse(parent ast.Node, r text.Reader, pc parser.Context) ast.Node 
 	if len(st) > 0 && st[len(st)-1].end == pos {
 		o := st[len(st)-1]
 		pc.Set(stackKey, st[:len(st)-1])
-		add(parent, o.attrs)
-		return eat(1 + o.n)
+		r.Advance(1 + o.n)
+		return spanTag("</span>", nil)
 	}
 	pc.Set(stackKey, st)
 
@@ -253,4 +258,50 @@ func (finish) Transform(doc *ast.Document, _ text.Reader, _ parser.Context) {
 		}
 		p.RemoveChild(p, n)
 	}
+}
+
+func spanTag(tag string, attrs parser.Attributes) ast.Node {
+	var b bytes.Buffer
+	b.WriteString(tag)
+	for _, a := range attrs {
+		v, ok := a.Value.([]byte)
+		if !ok {
+			v = fmt.Append(nil, a.Value)
+		}
+		fmt.Fprintf(&b, ` %s="%s"`, a.Name, util.EscapeHTML(v))
+	}
+	if attrs != nil {
+		b.WriteByte('>')
+	}
+	n := ast.NewString(b.Bytes())
+	n.SetCode(true)
+	return n
+}
+
+type codeRenderer struct{}
+
+func (codeRenderer) RegisterFuncs(r renderer.NodeRendererFuncRegisterer) {
+	r.Register(ast.KindFencedCodeBlock, renderFenced)
+}
+
+func renderFenced(w util.BufWriter, src []byte, node ast.Node, entering bool) (ast.WalkStatus, error) {
+	n := node.(*ast.FencedCodeBlock)
+	if !entering {
+		_, _ = w.WriteString("</code></pre>\n")
+		return ast.WalkContinue, nil
+	}
+	_, _ = w.WriteString("<pre")
+	html.RenderAttributes(w, n, html.GlobalAttributeFilter)
+	_, _ = w.WriteString("><code")
+	if lang := n.Language(src); lang != nil {
+		_, _ = w.WriteString(` class="language-`)
+		_, _ = w.Write(util.EscapeHTML(lang))
+		_, _ = w.WriteString(`"`)
+	}
+	_ = w.WriteByte('>')
+	for i := 0; i < n.Lines().Len(); i++ {
+		line := n.Lines().At(i)
+		_, _ = w.Write(util.EscapeHTML(line.Value(src)))
+	}
+	return ast.WalkContinue, nil
 }
