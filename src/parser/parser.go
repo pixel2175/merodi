@@ -75,6 +75,11 @@ func Parse(raw []string) Option {
 		}
 		opt.Hook, args = args[0], args[1:]
 	}
+
+	if opt.Action != Hook && opt.ProjectDir == "" && len(args) > 0 {
+		opt.ProjectDir, args = args[0], args[1:]
+	}
+
 	opt.Args = args
 
 	return opt
