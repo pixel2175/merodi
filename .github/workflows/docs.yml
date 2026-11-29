@@ -3,8 +3,7 @@ name: Deploy Documentation
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/**'
+    paths: ['docs/**']
   workflow_dispatch:
 
 permissions:
@@ -21,11 +20,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
 
@@ -38,9 +34,6 @@ jobs:
       - name: Generate documentation
         run: make docs
 
-      - name: Disable Jekyll
-        run: touch docs/www/.nojekyll
-
       - name: Upload documentation
         uses: actions/upload-pages-artifact@v4
         with:
@@ -49,12 +42,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
