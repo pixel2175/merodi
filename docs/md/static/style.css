@@ -1,0 +1,364 @@
+/* Merodi docs. All styling for the site lives in this file. */
+
+:root {
+	--bg: #ffffff;
+	--fg: #1a1a1a;
+	--muted: #595959;
+	--line: #d0d0d0;
+	--code-bg: #f3f3f3;
+	--side-bg: #fafafa;
+	--link: #0b5cad;
+	--mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+	--sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #16171a;
+		--fg: #dddddd;
+		--muted: #9a9a9a;
+		--line: #34363b;
+		--code-bg: #202226;
+		--side-bg: #1a1b1e;
+		--link: #7db4f0;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 16px;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--sans);
+	line-height: 1.6;
+}
+
+a {
+	color: var(--link);
+}
+
+/* Layout */
+
+.page {
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr);
+	min-height: 100vh;
+}
+
+main {
+	max-width: 48rem;
+	padding: 2rem 2.5rem 3rem;
+}
+
+/* Sidebar */
+
+.side {
+	position: sticky;
+	top: 0;
+	align-self: start;
+	height: 100vh;
+	overflow-y: auto;
+	padding: 1.25rem 1rem;
+	border-right: 1px solid var(--line);
+	background: var(--side-bg);
+	font-size: 0.95rem;
+}
+
+.side p {
+	margin: 0;
+}
+
+.side .brand {
+	font-size: 1.4rem;
+	font-weight: bold;
+}
+
+.side .brand a {
+	color: var(--fg);
+	text-decoration: none;
+}
+
+.side .ver {
+	margin-bottom: 1rem;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+.side h2 {
+	margin: 1rem 0 0.25rem;
+	padding: 0;
+	border: 0;
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+.side ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.side li a {
+	display: block;
+	padding: 0.1rem 0.4rem;
+	color: var(--fg);
+	text-decoration: none;
+}
+
+.side li a:hover {
+	text-decoration: underline;
+}
+
+.side li a.current {
+	background: var(--code-bg);
+	font-weight: bold;
+}
+
+.side .ext {
+	margin-top: 1.25rem;
+}
+
+/* Text */
+
+h1, h2, h3, h4 {
+	line-height: 1.25;
+}
+
+h1 {
+	margin: 0 0 1rem;
+	font-size: 2rem;
+}
+
+h2 {
+	margin: 2.25rem 0 0.75rem;
+	padding-bottom: 0.25rem;
+	border-bottom: 1px solid var(--line);
+	font-size: 1.4rem;
+}
+
+h3 {
+	margin: 1.75rem 0 0.5rem;
+	font-size: 1.1rem;
+}
+
+h4 {
+	margin: 1.25rem 0 0.5rem;
+	font-size: 1rem;
+}
+
+p, ul, ol, dl, table, pre, blockquote {
+	margin: 0 0 1rem;
+}
+
+ul, ol {
+	padding-left: 1.5rem;
+}
+
+li {
+	margin: 0.2rem 0;
+}
+
+.lead {
+	font-size: 1.15rem;
+	color: var(--muted);
+}
+
+hr {
+	margin: 2rem 0;
+	border: 0;
+	border-top: 1px solid var(--line);
+}
+
+/* Code */
+
+code {
+	padding: 0.1em 0.3em;
+	background: var(--code-bg);
+	font-family: var(--mono);
+	font-size: 0.9em;
+}
+
+pre {
+	padding: 0.75rem 1rem;
+	overflow-x: auto;
+	border: 1px solid var(--line);
+	background: var(--code-bg);
+	line-height: 1.45;
+	tab-size: 4;
+}
+
+pre code {
+	padding: 0;
+	background: none;
+	font-size: 0.875rem;
+}
+
+h1 code, h2 code, h3 code, h4 code {
+	font-size: 0.9em;
+}
+
+/* Code blocks: copy button and highlighting (added by code.js) */
+
+.code {
+	position: relative;
+	margin: 0 0 1rem;
+}
+
+.code pre {
+	margin: 0;
+	padding-right: 4.5rem;
+}
+
+.copy {
+	position: absolute;
+	top: 0.4rem;
+	right: 0.4rem;
+	padding: 0.1rem 0.5rem;
+	border: 1px solid var(--line);
+	background: var(--bg);
+	color: var(--muted);
+	font: 0.75rem var(--sans);
+	cursor: pointer;
+}
+
+.copy:hover {
+	color: var(--fg);
+	border-color: var(--muted);
+}
+
+.copy-buffer {
+	position: fixed;
+	top: 0;
+	left: 0;
+	opacity: 0;
+}
+
+:root {
+	--t-comment: #6a737d;
+	--t-string: #1a6b32;
+	--t-keyword: #b02a37;
+	--t-number: #8a5a00;
+	--t-tag: #0b5cad;
+	--t-func: #6f42c1;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--t-comment: #8b949e;
+		--t-string: #7ec699;
+		--t-keyword: #ff7b72;
+		--t-number: #e0b25a;
+		--t-tag: #7db4f0;
+		--t-func: #c9a7ff;
+	}
+}
+
+.tok-comment { color: var(--t-comment); font-style: italic; }
+.tok-string  { color: var(--t-string); }
+.tok-keyword { color: var(--t-keyword); }
+.tok-number  { color: var(--t-number); }
+.tok-tag     { color: var(--t-tag); }
+.tok-func    { color: var(--t-func); }
+
+/* Tables */
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+th, td {
+	padding: 0.4rem 0.6rem;
+	border: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	background: var(--code-bg);
+}
+
+/* Notes (blockquotes) */
+
+blockquote {
+	padding: 0.1rem 1rem;
+	border-left: 3px solid var(--line);
+	color: var(--muted);
+}
+
+blockquote p {
+	margin: 0.5rem 0;
+}
+
+/* Definition lists */
+
+dt {
+	margin-top: 0.75rem;
+	font-weight: bold;
+}
+
+dd {
+	margin: 0.1rem 0 0 1.5rem;
+}
+
+/* Previous / next and footer */
+
+.pager {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 3rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.pager .next {
+	margin-left: auto;
+}
+
+footer {
+	margin-top: 1.5rem;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+footer p {
+	margin: 0;
+}
+
+/* Small screens: sidebar goes on top, links wrap in rows */
+
+@media (max-width: 760px) {
+	.page {
+		display: block;
+	}
+
+	.side {
+		position: static;
+		height: auto;
+		border-right: 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.side ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.75rem;
+	}
+
+	main {
+		padding: 1.25rem 1rem 2rem;
+	}
+
+	h1 {
+		font-size: 1.6rem;
+	}
+}

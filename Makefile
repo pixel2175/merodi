@@ -5,7 +5,7 @@ VERSION := 0.5.2
 COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null)
 LDFLAGS := -X 'merodi/src/parser.VERSION=$(VERSION)$(if $(COMMIT), (git: $(COMMIT)))'
 
-.PHONY: all build install uninstall clean test
+.PHONY: all build install uninstall clean test docs docs-clean
 
 all: build
 
@@ -30,6 +30,12 @@ clean:
 	@rm -f $(BINARY)
 	@printf "\033[1;32m==>\033[0m Clean\n"
 
-test: build
-	@clear
-	@./$(BINARY) $(w)
+docs:
+	@printf "\033[1;34m==>\033[0m Building documentation...\n"
+	@$(BINARY) -C docs build --release
+	@printf "\033[1;32m==>\033[0m Documentation built\n"
+
+docs-clean:
+	@printf "\033[1;34m==>\033[0m Cleaning documentation...\n"
+	@$(BINARY) -C docs clean --release
+	@printf "\033[1;32m==>\033[0m Documentation cleaned\n"

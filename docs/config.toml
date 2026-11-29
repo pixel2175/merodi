@@ -1,0 +1,11 @@
+[project]
+  name = "merodi-docs"
+  version = "0.5.2"
+  description = "Merodi documentation"
+
+[tree]
+  markdown = "md"
+  templates = "src/templates"
+  plugins = "src/plugins"
+  draft_dest = "draft"
+  release_dest = "www"

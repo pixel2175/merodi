@@ -18,14 +18,16 @@ cd my-site
 merodi build
 ```
 
-## Basics
+## Documentation
 
-* Project settings are stored in `config.toml`.
-* Pages are written in Markdown and stored in the directory specified in `config.toml`.
-* See the `examples/` directory for more information.
+The documentation website is built with Merodi. You can find its Markdown source files in `docs/md/`.
+
+```bash
+make docs
+make docs-release
+make docs-clean
+```
 
 ## Status
 
-Merodi is still under active development and is currently pre-1.0.0. Commands, configuration, and template behavior may change as the project evolves.
-
-Full documentation will be published once Merodi reaches a stable release.
+Merodi is under active development and is currently pre-1.0.0. Features and configuration may change.
