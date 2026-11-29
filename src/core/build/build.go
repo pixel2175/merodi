@@ -7,6 +7,7 @@ import (
 	"merodi/src/core/state"
 	"merodi/src/parser"
 	"merodi/src/utils"
+	"merodi/src/utils/log"
 	path "merodi/src/utils/path"
 	"strings"
 
@@ -16,6 +17,7 @@ import (
 type Build struct {
 	state   *state.State
 	compile *compile.Compile
+	failed  int
 }
 
 func (self *Build) InitCompile() {
@@ -28,8 +30,13 @@ func (self *Build) Visit(filepath string, entry fs.DirEntry, err error) (rerr er
 	defer Catch(&rerr, func(err *error) {
 		if errors.Is(*err, utils.ErrAborted) {
 			*err = self.state.RunHook("on_abort")
+		} else if *err != nil {
+			log.Warn("%s: %v", filepath, *err)
+			self.failed++
+			*err = nil
 		}
-	})
+	},
+	)
 
 	TryE(err)
 	if !self.isSource(entry) {
@@ -53,5 +60,9 @@ func (self *Build) Run(state *state.State, opt *parser.Option) (err error) {
 	self.InitCompile()
 
 	TryE(self.walkAndBuild())
+	if self.failed > 0 {
+		log.Die("%d page(s) failed to build", self.failed)
+
+	}
 	return
 }
