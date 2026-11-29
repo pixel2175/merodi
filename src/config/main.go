@@ -63,7 +63,7 @@ func ModeToString(mode Mode) string {
 	case Release:
 		return "release"
 	case Draft:
-		return "Draft"
+		return "draft"
 	default:
 		return "None"
 	}
