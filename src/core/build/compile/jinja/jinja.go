@@ -6,11 +6,11 @@ import (
 	. "github.com/pixel2175/errs"
 	"strings"
 
-	"github.com/nikolalohinski/gonja/v2"
-	"github.com/nikolalohinski/gonja/v2/config"
-	"github.com/nikolalohinski/gonja/v2/exec"
-	"github.com/nikolalohinski/gonja/v2/loaders"
-	"github.com/nikolalohinski/gonja/v2/parser"
+	"github.com/pixel2175/gonja/v2"
+	"github.com/pixel2175/gonja/v2/config"
+	"github.com/pixel2175/gonja/v2/exec"
+	"github.com/pixel2175/gonja/v2/loaders"
+	"github.com/pixel2175/gonja/v2/parser"
 )
 
 type JinjaEngine struct {
