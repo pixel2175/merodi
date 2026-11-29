@@ -1,9 +1,11 @@
 package lua
 
 import (
+	"fmt"
 	"merodi/src/core/state"
-	. "github.com/pixel2175/errs"
 	"path/filepath"
+
+	. "github.com/pixel2175/errs"
 
 	glua "github.com/yuin/gopher-lua"
 )
@@ -27,6 +29,7 @@ func Init(st *state.State) (err error) {
 	self.State.Lua.Aborted = false
 
 	self.registerMerodi()
+	TryE(st.Lua.Context.DoString(fmt.Sprintf("package.path = %q .. \"/?.lua;\" .. package.path", st.Config.Tree.Plugins)))
 
 	path := filepath.Join(self.State.Config.Tree.Plugins, "main.lua")
 	TryE(self.loadFile(path))

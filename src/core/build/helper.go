@@ -1,8 +1,8 @@
 package build
 
 import (
-	"io/fs"
 	. "github.com/pixel2175/errs"
+	"io/fs"
 	"path/filepath"
 )
 

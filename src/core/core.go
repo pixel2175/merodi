@@ -1,6 +1,7 @@
 package core
 
 import (
+	. "github.com/pixel2175/errs"
 	"merodi/src/core/build"
 	"merodi/src/core/clean"
 	"merodi/src/core/hook"
@@ -8,7 +9,6 @@ import (
 	. "merodi/src/core/state"
 	"merodi/src/core/watch"
 	"merodi/src/parser"
-	. "github.com/pixel2175/errs"
 )
 
 type Action interface {

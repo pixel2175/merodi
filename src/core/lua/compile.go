@@ -1,9 +1,9 @@
 package lua
 
 import (
+	. "github.com/pixel2175/errs"
 	"merodi/src/core/build/compile"
 	"merodi/src/core/state"
-	. "github.com/pixel2175/errs"
 	"strings"
 
 	glua "github.com/yuin/gopher-lua"
