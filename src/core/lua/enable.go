@@ -5,7 +5,7 @@ import (
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/util"
-	glua "github.com/yuin/gopher-lua"
+	glua "github.com/pixel2175/gopher-lua"
 	"merodi/src/core/build/compile/markdown/attrparser"
 )
 

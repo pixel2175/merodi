@@ -6,7 +6,7 @@ import (
 	"merodi/src/core/state"
 	"strings"
 
-	glua "github.com/yuin/gopher-lua"
+	glua "github.com/pixel2175/gopher-lua"
 )
 
 func (self *Lua) registerCompile() {

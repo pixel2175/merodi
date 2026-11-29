@@ -8,7 +8,6 @@ require (
 	github.com/nikolalohinski/gonja/v2 v2.5.2-0.20260925050630-cba6d3edb81d
 	github.com/pixel2175/errs v0.0.0-20261027160727-48f3c51659e3
 	github.com/yuin/goldmark v1.8.6
-	github.com/yuin/gopher-lua v1.1.2
 )
 
 require (
@@ -16,6 +15,7 @@ require (
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
 	github.com/modern-go/reflect2 v1.0.2 // indirect
+	github.com/pixel2175/gopher-lua v0.0.0-20261129140205-53154a9bc659 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/sirupsen/logrus v1.9.3 // indirect
 	github.com/stretchr/testify v1.10.0 // indirect

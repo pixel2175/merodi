@@ -3,7 +3,7 @@ package lua
 import (
 	"merodi/src/utils/log"
 
-	lua "github.com/yuin/gopher-lua"
+	lua "github.com/pixel2175/gopher-lua"
 )
 
 func (self *Lua) luaLogDie(L *lua.LState) int {

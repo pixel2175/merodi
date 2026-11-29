@@ -3,7 +3,7 @@ package lua
 import (
 	"merodi/src/utils"
 
-	lua "github.com/yuin/gopher-lua"
+	lua "github.com/pixel2175/gopher-lua"
 )
 
 func (self *Lua) registerHook(L *lua.LState) int {

@@ -1,7 +1,7 @@
 package lua
 
 import (
-	glua "github.com/yuin/gopher-lua"
+	glua "github.com/pixel2175/gopher-lua"
 	"merodi/src/config"
 )
 

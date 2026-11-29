@@ -7,7 +7,7 @@ import (
 
 	. "github.com/pixel2175/errs"
 
-	glua "github.com/yuin/gopher-lua"
+	glua "github.com/pixel2175/gopher-lua"
 )
 
 type Lua struct {

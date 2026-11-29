@@ -1,7 +1,7 @@
 package lua
 
 import (
-	lua "github.com/yuin/gopher-lua"
+	lua "github.com/pixel2175/gopher-lua"
 )
 
 func gluaToGo(v lua.LValue) any {

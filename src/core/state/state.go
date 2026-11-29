@@ -11,7 +11,7 @@ import (
 
 	"github.com/yuin/goldmark"
 	gparser "github.com/yuin/goldmark/parser"
-	glua "github.com/yuin/gopher-lua"
+	glua "github.com/pixel2175/gopher-lua"
 )
 
 type State struct {

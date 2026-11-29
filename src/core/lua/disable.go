@@ -2,7 +2,7 @@ package lua
 
 import (
 	"github.com/yuin/goldmark/renderer/html"
-	glua "github.com/yuin/gopher-lua"
+	glua "github.com/pixel2175/gopher-lua"
 )
 
 var disableMap = map[string]func(){
