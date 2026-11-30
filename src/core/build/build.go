@@ -9,6 +9,7 @@ import (
 	"merodi/src/utils"
 	"merodi/src/utils/log"
 	path "merodi/src/utils/path"
+	"os"
 	"strings"
 
 	. "github.com/pixel2175/errs"
@@ -35,11 +36,12 @@ func (self *Build) Visit(filepath string, entry fs.DirEntry, err error) (rerr er
 			self.failed++
 			*err = nil
 		}
-	},
-	)
+	})
 
 	TryE(err)
-	if !self.isSource(entry) {
+
+	info := TryV(os.Stat(filepath))
+	if info.IsDir() || !self.isSource(entry) {
 		return
 	}
 
