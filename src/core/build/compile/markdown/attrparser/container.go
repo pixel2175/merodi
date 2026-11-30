@@ -26,6 +26,7 @@ type container struct {
 	tag    string
 	colons int
 	tight  bool
+	closed bool
 }
 
 func (n *container) Kind() ast.NodeKind       { return kindContainer }
@@ -66,15 +67,21 @@ func (containerParser) Open(_ ast.Node, r text.Reader, _ parser.Context) (ast.No
 func (containerParser) Continue(n ast.Node, r text.Reader, _ parser.Context) parser.State {
 	line, _ := r.PeekLine()
 	t := bytes.TrimSpace(line)
-	colons := n.(*container).colons
-	if len(t) == colons && bytes.Count(t, []byte{':'}) == colons {
+	c := n.(*container)
+	if len(t) == c.colons && bytes.Count(t, []byte{':'}) == c.colons {
+		if lc, ok := c.LastChild().(*container); ok && !lc.closed {
+			return parser.Continue | parser.HasChildren
+		}
 		r.AdvanceToEOL()
 		return parser.Close
 	}
 	return parser.Continue | parser.HasChildren
 }
 
-func (containerParser) Close(ast.Node, text.Reader, parser.Context) {}
+func (containerParser) Close(n ast.Node, _ text.Reader, _ parser.Context) {
+	n.(*container).closed = true
+}
+
 func (containerParser) CanInterruptParagraph() bool                 { return true }
 func (containerParser) CanAcceptIndentedLine() bool                 { return false }
 
