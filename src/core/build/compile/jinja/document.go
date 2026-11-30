@@ -13,6 +13,7 @@ import (
 type Page struct {
 	Title, Lang     string
 	Styles, Scripts []string
+	HeadLines       []string
 	Metas           []Meta
 	Set             bool
 }
@@ -113,6 +114,7 @@ func (self *JinjaEngine) registerDocument() (err error) {
 		"meta":     self.parseMeta,
 		"style":    parseList(func() *[]string { return &self.Page.Styles }),
 		"script":   parseList(func() *[]string { return &self.Page.Scripts }),
+		"head":     parseList(func() *[]string { return &self.Page.HeadLines }),
 	}
 	for name, p := range tags {
 		if cs.Exists(name) {
