@@ -90,7 +90,10 @@ func (self *Markdown) wrapHTML(body string) string {
 	}
 	for _, s := range self.Page.Scripts {
 		b.WriteString(`<script src="` + esc(s) + `" defer></script>` + "\n")
-
+	}
+	for _, s := range self.Page.HeadLines {
+		b.WriteString(s)
+		b.WriteByte('\n')
 	}
 
 	b.WriteString("</head>\n<body>\n")
