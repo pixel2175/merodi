@@ -33,8 +33,8 @@ github.com/pixel2175/errs v0.0.0-20261027160727-48f3c51659e3 h1:pL9xk+Vm9TqCuK9A
 github.com/pixel2175/errs v0.0.0-20261027160727-48f3c51659e3/go.mod h1:jschmXup8y46jWPoXP6876XOLVxMRqvx7s22mlOlxg4=
 github.com/pixel2175/gonja/v2 v2.0.0-20261129151515-f87c069d950a h1:gb/gwlxS2TEOy83ai/tBYZTaH9iIKGLJnaw/8Pgc8e4=
 github.com/pixel2175/gonja/v2 v2.0.0-20261129151515-f87c069d950a/go.mod h1:nF052lPV8iA29//1EkM+P9nESkeiNLydVYFF6Kz94GI=
-github.com/pixel2175/gopher-lua v0.0.0-20261129140205-53154a9bc659 h1:ThpobP0NTMOHsmSUhOwi9Ez4GKT+vHlZI3hOO6hWFn4=
-github.com/pixel2175/gopher-lua v0.0.0-20261129140205-53154a9bc659/go.mod h1:PT98Q+aH/hwIt3ZvTqzL/UyaVJ/eRsbVlpiNDXzjpLY=
+github.com/pixel2175/gopher-lua v0.0.0-20261203223027-e2ffc11e4cec h1:hJ+rdJoEMwE9SQNDzJvimLBX/hBvQLn4U7TbXz5A/bI=
+github.com/pixel2175/gopher-lua v0.0.0-20261203223027-e2ffc11e4cec/go.mod h1:PT98Q+aH/hwIt3ZvTqzL/UyaVJ/eRsbVlpiNDXzjpLY=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
 github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=

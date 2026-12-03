@@ -7,7 +7,7 @@ require (
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/pixel2175/errs v0.0.0-20261027160727-48f3c51659e3
 	github.com/pixel2175/gonja/v2 v2.0.0-20261129151515-f87c069d950a
-	github.com/pixel2175/gopher-lua v0.0.0-20261129140205-53154a9bc659
+	github.com/pixel2175/gopher-lua v0.0.0-20261203223027-e2ffc11e4cec
 	github.com/yuin/goldmark v1.8.6
 )
 
