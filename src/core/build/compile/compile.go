@@ -17,11 +17,9 @@ type Compile struct {
 func (self *Compile) Init() (err error) {
 	defer Catch(&err)
 
+	self.MD = Markdown{Markdown: &self.State.Markdown}
 	self.Jinja = JinjaEngine{Title: self.State.Config.Project.Name}
 	TryE(self.Jinja.Init(self.State.Config.Tree.Templates))
-
-	self.MD = Markdown{}
-	self.MD.Init(self.State)
 
 	return nil
 }

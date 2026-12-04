@@ -22,20 +22,24 @@ import (
 type headingIDs struct{ parser.IDs }
 
 type Markdown struct {
+	engine goldmark.Markdown
 	*state.Markdown
-	state.State
+}
+
+func (self *Markdown) Init() {
+	self.engine = goldmark.New(
+		goldmark.WithParserOptions(self.Markdown.ParsersOption...),
+		goldmark.WithExtensions(self.Markdown.Extensions...),
+		goldmark.WithRendererOptions(ghtml.WithUnsafe()),
+		goldmark.WithParserOptions(
+			parser.WithBlockParsers(util.Prioritized(&jinja.JinjaEscaper{}, 50))),
+	)
 }
 
 var attrTail = regexp.MustCompile(`\s*\{[^{}\n]*\}\s*$`)
 
 func (h headingIDs) Generate(value []byte, kind ast.NodeKind) []byte {
 	return h.IDs.Generate(attrTail.ReplaceAll(value, nil), kind)
-}
-
-func (self *Markdown) Init(state *state.State) {
-	self.Markdown = &state.Markdown
-	self.Extensions = state.Markdown.Extensions
-	self.ParsersOption = state.Markdown.ParsersOption
 }
 
 func (self *Markdown) ReadMD(mdfile string) (content string, err error) {
@@ -46,21 +50,15 @@ func (self *Markdown) ReadMD(mdfile string) (content string, err error) {
 
 func (self *Markdown) MdToDoc(mdcontent string) (doc string, err error) {
 	defer Catch(&err)
+	if self.engine == nil {
+		self.Init()
+	}
 	var raw_doc bytes.Buffer
 	mdBytes := []byte(mdcontent)
 
-	gm := goldmark.New(
-		goldmark.WithParserOptions(self.ParsersOption...),
-		goldmark.WithExtensions(self.Extensions...),
-		goldmark.WithRendererOptions(ghtml.WithUnsafe()),
-		goldmark.WithParserOptions(
-			parser.WithBlockParsers(util.Prioritized(&jinja.JinjaEscaper{}, 50)),
-		),
-	)
-
 	ctx := parser.NewContext(parser.WithIDs(headingIDs{parser.NewContext().IDs()}))
-	node := gm.Parser().Parse(text.NewReader(mdBytes), parser.WithContext(ctx))
-	TryE(gm.Renderer().Render(&raw_doc, mdBytes, node))
+	node := self.engine.Parser().Parse(text.NewReader(mdBytes), parser.WithContext(ctx))
+	TryE(self.engine.Renderer().Render(&raw_doc, mdBytes, node))
 	body := raw_doc.String()
 
 	if !self.Page.Set {
