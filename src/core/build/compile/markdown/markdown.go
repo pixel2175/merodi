@@ -53,24 +53,25 @@ func (self *Markdown) MdToDoc(mdcontent string) (doc string, err error) {
 	if self.engine == nil {
 		self.Init()
 	}
-	var raw_doc bytes.Buffer
-	mdBytes := []byte(mdcontent)
 
+	mdBytes := []byte(mdcontent)
 	ctx := parser.NewContext(parser.WithIDs(headingIDs{parser.NewContext().IDs()}))
 	node := self.engine.Parser().Parse(text.NewReader(mdBytes), parser.WithContext(ctx))
-	TryE(self.engine.Renderer().Render(&raw_doc, mdBytes, node))
-	body := raw_doc.String()
 
-	if !self.Page.Set {
-		return body, nil
+	var out bytes.Buffer
+	out.Grow(len(mdBytes) * 2)
+
+	if self.Page.Set {
+		self.writeHead(&out)
 	}
-
-	return self.wrapHTML(body), nil
+	TryE(self.engine.Renderer().Render(&out, mdBytes, node))
+	if self.Page.Set {
+		out.WriteString("</body>\n</html>")
+	}
+	return out.String(), nil
 }
 
-func (self *Markdown) wrapHTML(body string) string {
-	var b bytes.Buffer
-
+func (self *Markdown) writeHead(b *bytes.Buffer) {
 	b.WriteString("<!DOCTYPE html>\n")
 	esc := html.EscapeString
 	b.WriteString(`<html lang="` + esc(self.Page.Lang) + `">` + "\n<head>\n")
@@ -95,7 +96,4 @@ func (self *Markdown) wrapHTML(body string) string {
 	}
 
 	b.WriteString("</head>\n<body>\n")
-	b.WriteString(body)
-	b.WriteString("</body>\n</html>")
-	return b.String()
 }
