@@ -29,10 +29,11 @@ func format(args []any) string {
 
 func Info(args ...any) {
 	title := "INFO"
-
-	if t, ok := args[0].(Title); ok {
-		title = string(t)
-		args = args[1:]
+	if len(args) > 0 {
+		if t, ok := args[0].(Title); ok {
+			title = string(t)
+			args = args[1:]
+		}
 	}
 
 	msg := format(args)
@@ -42,9 +43,11 @@ func Info(args ...any) {
 func Warn(args ...any) {
 	title := "WARN"
 
-	if t, ok := args[0].(Title); ok {
-		title = string(t)
-		args = args[1:]
+	if len(args) > 0 {
+		if t, ok := args[0].(Title); ok {
+			title = string(t)
+			args = args[1:]
+		}
 	}
 
 	msg := format(args)
@@ -54,9 +57,11 @@ func Warn(args ...any) {
 func Die(args ...any) {
 	title := "ERROR"
 
-	if t, ok := args[0].(Title); ok {
-		title = string(t)
-		args = args[1:]
+	if len(args) > 0 {
+		if t, ok := args[0].(Title); ok {
+			title = string(t)
+			args = args[1:]
+		}
 	}
 
 	msg := format(args)
