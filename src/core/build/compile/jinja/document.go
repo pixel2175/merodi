@@ -2,12 +2,11 @@ package jinja
 
 import (
 	"fmt"
-	"github.com/pixel2175/gonja/v2"
+	. "github.com/pixel2175/errs"
 	"github.com/pixel2175/gonja/v2/exec"
 	"github.com/pixel2175/gonja/v2/nodes"
 	"github.com/pixel2175/gonja/v2/parser"
 	"github.com/pixel2175/gonja/v2/tokens"
-	. "github.com/pixel2175/errs"
 )
 
 type Page struct {
@@ -108,7 +107,7 @@ func parseList(list func() *[]string) parser.ControlStructureParser {
 
 func (self *JinjaEngine) registerDocument() (err error) {
 	defer Catch(&err)
-	cs := gonja.DefaultEnvironment.ControlStructures
+	cs := self.Environment.ControlStructures
 	tags := map[string]parser.ControlStructureParser{
 		"document": self.parseDocument,
 		"meta":     self.parseMeta,

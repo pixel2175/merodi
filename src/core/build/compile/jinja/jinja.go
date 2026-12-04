@@ -14,17 +14,23 @@ import (
 )
 
 type JinjaEngine struct {
-	Title  string
-	Loader loaders.Loader
-	Config *config.Config
-	Data   map[string]any
-	Page   *Page
+	Title       string
+	Loader      loaders.Loader
+	Config      *config.Config
+	Environment *exec.Environment
+	Data        map[string]any
+	Page        *Page
 }
 
 func (self *JinjaEngine) Init(templates string) (err error) {
 	defer Catch(&err)
 	self.Loader = TryV(loaders.NewFileSystemLoader(templates))
 	self.Config = gonja.DefaultConfig
+	env := *gonja.DefaultEnvironment
+	env.ControlStructures = exec.NewControlStructureSet(
+		map[string]parser.ControlStructureParser{},
+	).Update(gonja.DefaultEnvironment.ControlStructures)
+	self.Environment = &env
 	return
 }
 
@@ -44,7 +50,7 @@ func (self *JinjaEngine) JinjaHandler(html_content *string) (err error) {
 		"root",
 		self.Config,
 		shiftedLoader,
-		gonja.DefaultEnvironment,
+		self.Environment,
 	)
 	if terr != nil {
 		var syntaxErr *parser.SyntaxError
