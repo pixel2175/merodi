@@ -25,9 +25,8 @@ func (init *Init) GetProjectDir() (err error) {
 }
 
 func (init *Init) InitConfig() error {
-	cfg := config.Config{}
-	cfg.ProjectDir = init.ProjectDir
-	cfg.Init()
+	cfg := config.Config{ProjectDir: init.ProjectDir}
+	TryE(cfg.Init());
 	init.cfg = cfg.Data.Tree
 	return cfg.Write()
 }
