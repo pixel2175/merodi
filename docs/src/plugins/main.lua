@@ -39,8 +39,8 @@ merodi.jinja.set("site_version", merodi.config.project.version)
 merodi.jinja.set("built", os.date("%Y-%m-%d"))
 
 -- Before each page: remember which page this is and its neighbours.
-merodi.hook("before_read", function()
-	local name = merodi.build.md_path.get():match("([^/]+)%.md$")
+merodi.hook("before_read", function(page)
+	local name = page.mdpath:match("([^/]+)%.md$")
 	local url = name .. ".html"
 
 	merodi.jinja.set("current", url)

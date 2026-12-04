@@ -11,47 +11,42 @@ A hook is a Lua function that Merodi calls at a fixed point of the build. Regist
 
 For each Markdown file, in this order:
 
-| # | What happens                                | Hook runs afterwards | `merodi.build.content` holds                           |
-|---|---------------------------------------------|----------------------|--------------------------------------------------------|
-| 1 | Source and output paths are worked out      | `before_read`        | nothing yet                                            |
-| 2 | The Markdown file is read                   | `read_md`            | the raw Markdown                                       |
-| 3 | Jinja is applied                            | `apply_doc_jinja`    | Markdown, after Jinja ran                              |
+| # | What happens                                | Hook runs afterwards | `page.content` holds                                    |
+|---|---------------------------------------------|----------------------|---------------------------------------------------------|
+| 1 | Source and output paths are worked out      | `before_read`        | not passed                                              |
+| 2 | The Markdown file is read                   | `read_md`            | the raw Markdown                                        |
+| 3 | Jinja is applied                            | `apply_doc_jinja`    | Markdown, after Jinja ran                               |
 | 4 | Markdown is converted to HTML               | `doc_content`        | the HTML (a full document if `{% document %}` was used) |
-| 5 | The output is ready                         | `before_write`       | the same HTML, see the note below                      |
-| 6 | The file is written                         | none                 |                                                        |
+| 5 | The output is ready                         | `before_write`       | the same HTML                                           |
+| 6 | The file is written                         | `after_write`        | not passed                                              |
 
 Files that are not Markdown are copied with no hooks.
 
 ## Changing a page
 
-`merodi.build.content.set(text)` replaces the content, and the next step works on your text. This works in `read_md`, `apply_doc_jinja` and `doc_content`.
+Page hooks receive a table, here called `page`. Assign a string to one of its fields and Merodi reads it back when the hook returns.
 
 - Change the Markdown before Jinja in `read_md`
 - Change the Markdown after Jinja in `apply_doc_jinja`
-- Change the final HTML in `doc_content`
+- Change the final HTML in `doc_content` or `before_write`
 
 ```lua
-merodi.hook("doc_content", function()
-	local html = merodi.build.content.get()
-	merodi.build.content.set((html:gsub("</body>", "<!-- end -->\n</body>", 1)))
+merodi.hook("doc_content", function(page)
+	page.content = page.content:gsub("</body>", "<!-- end -->\n</body>", 1)
 end)
 ```
 
-> Use `doc_content`, not `before_write`, to change the final HTML. By the time `before_write` runs, the text to write has already been taken, so `content.set` has no effect there. `before_write` is still a good place to change the output path or to abort.
-
-Setting content in `before_read` has no effect either, because the file is read right after.
-
 ## Paths
 
-`merodi.build.md_path.get()` is the absolute path of the source file. `merodi.build.document_path.get()` is the absolute path of the output file. Change the output with `merodi.build.document_path.set(path)` in `before_read`, `read_md`, `apply_doc_jinja`, `doc_content` or `before_write`. Missing folders are created.
+`page.mdpath` is the absolute path of the source file. `page.htmlpath` is the absolute path of the output file. Change the output by assigning `page.htmlpath` in `apply_doc_jinja`, `doc_content` or `before_write`. Missing folders are created.
 
 ## Skipping a page
 
 `merodi.abort()` stops the current page. Nothing is written for it, `on_abort` runs, and the build goes on with the next file.
 
 ```lua
-merodi.hook("before_read", function()
-	if merodi.build.md_path.get():find("/drafts/", 1, true) then
+merodi.hook("before_read", function(page)
+	if page.mdpath:find("/drafts/", 1, true) then
 		merodi.abort()
 	end
 end)
@@ -67,11 +62,12 @@ Call `merodi.abort` only inside a hook that belongs to a page.
 
 | Hook              | When                                              | Arguments        |
 |-------------------|---------------------------------------------------|------------------|
-| `before_read`     | Before a Markdown file is read                    | none             |
-| `read_md`         | After the Markdown was read                       | none             |
-| `apply_doc_jinja` | After Jinja ran                                   | none             |
-| `doc_content`     | After Markdown became HTML                        | none             |
-| `before_write`    | Before the output file is written                 | none             |
+| `before_read`     | Before a Markdown file is read                    | `page`: `mdpath` |
+| `read_md`         | After the Markdown was read                       | `page`: `mdpath`, `content` |
+| `apply_doc_jinja` | After Jinja ran                                   | `page`: `mdpath`, `htmlpath`, `content` |
+| `doc_content`     | After Markdown became HTML                        | `page`: `mdpath`, `htmlpath`, `content` |
+| `before_write`    | Before the output file is written                 | `page`: `mdpath`, `htmlpath`, `content` |
+| `after_write`     | After the output file was written                 | `page`: `mdpath`, `htmlpath` |
 | `on_abort`        | After `merodi.abort()` skipped a page             | none             |
 | `on_start_watching` | When `merodi watch` starts                      | none             |
 | `on_file_changed` | When a watched file changes                       | `mode`, `path`   |

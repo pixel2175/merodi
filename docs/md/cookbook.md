@@ -40,8 +40,8 @@ merodi.jinja.set("pages", {
 	{ url = "about.html", title = "About" },
 })
 
-merodi.hook("before_read", function()
-	local name = merodi.build.md_path.get():match("([^/]+)%.md$")
+merodi.hook("before_read", function(page)
+	local name = page.mdpath:match("([^/]+)%.md$")
 	merodi.jinja.set("current", name .. ".html")
 end)
 ```
@@ -61,9 +61,8 @@ Add `{% include "menu.md" %}` where the menu should appear. The `-` in `{%-` rem
 The `meta` tag writes only `name` and `content`, so it cannot make `<meta charset>`. Add it to the finished page instead:
 
 ```lua
-merodi.hook("doc_content", function()
-	local html = merodi.build.content.get()
-	merodi.build.content.set((html:gsub("<head>", '<head>\n<meta charset="utf-8">', 1)))
+merodi.hook("doc_content", function(page)
+	page.content = page.content:gsub("<head>", '<head>\n<meta charset="utf-8">', 1)
 end)
 ```
 
@@ -72,9 +71,8 @@ end)
 Keep unfinished pages in `src/md/drafts/`. They build in draft mode and are skipped in release mode:
 
 ```lua
-merodi.hook("before_read", function()
-	local path = merodi.build.md_path.get()
-	if merodi.build.mode() == "release" and path:find("/drafts/", 1, true) then
+merodi.hook("before_read", function(page)
+	if merodi.build_mode() == "release" and page.mdpath:find("/drafts/", 1, true) then
 		merodi.abort()
 	end
 end)
@@ -126,9 +124,8 @@ merodi hook deploy me@example.com:/var/www/site/
 ## Write a page to another file name
 
 ```lua
-merodi.hook("before_write", function()
-	local out = merodi.build.document_path.get()
-	merodi.build.document_path.set((out:gsub("%.html$", ".htm")))
+merodi.hook("before_write", function(page)
+	page.htmlpath = page.htmlpath:gsub("%.html$", ".htm")
 end)
 ```
 

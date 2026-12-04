@@ -14,12 +14,13 @@ Everything lives in the global table `merodi`. Paths are relative to the project
 | `merodi.action()`                  | The running command                           |
 | `merodi.hook(name, fn)`            | Register a hook                               |
 | `merodi.abort()`                   | Skip the current page                         |
-| `merodi.build.*`                   | Mode, content and paths of the current page   |
+| `merodi.build_mode()`              | The build mode                                |
 | `merodi.jinja.*`                   | Variables for templates                       |
 | `merodi.config.*`                  | Values from `config.toml`                     |
 | `merodi.log.*`                     | Print messages                                |
 | `merodi.compile.*`                 | Convert Markdown from Lua                     |
 | `merodi.watch.add(path)`           | Watch another path                            |
+| `merodi.set_gc_percent(n)`         | Tune the Go garbage collector                 |
 | `merodi.enable.*`, `merodi.disable.*` | Markdown features and attribute filters    |
 
 ## merodi.action
@@ -46,21 +47,15 @@ merodi.abort()
 
 Stops the current page. Nothing is written for it, the `on_abort` hook runs, and the build continues with the next file. Use it inside a hook only.
 
-## merodi.build
+## merodi.build_mode
 
-State of the page being built. These work inside hooks.
+```lua
+merodi.build_mode()
+```
 
-| Function                              | Returns / does                                              |
-|---------------------------------------|-------------------------------------------------------------|
-| `merodi.build.mode()`                 | `"release"` for `--release`, `"Draft"` otherwise            |
-| `merodi.build.content.get()`          | The current content, see the stage table in [Build and hooks](hooks.html#the-pipeline) |
-| `merodi.build.content.set(text)`      | Replace the content                                         |
-| `merodi.build.md_path.get()`          | Absolute path of the source `.md` file                      |
-| `merodi.build.md_path.set(path)`      | Change the source path                                      |
-| `merodi.build.document_path.get()`    | Absolute path of the output file                            |
-| `merodi.build.document_path.set(path)`| Change where the output is written                          |
+Returns `"release"` for `--release`, `"Draft"` otherwise. `"Draft"` has a capital D, so compare against `"release"` and treat everything else as draft.
 
-`mode()` returns `"Draft"` with a capital D. Compare against `"release"` and treat everything else as draft.
+The content and paths of the current page are passed to the [hooks](hooks.html#all-hooks).
 
 ## merodi.jinja
 
@@ -119,6 +114,14 @@ merodi.watch.add("src/md")
 ```
 
 Adds a path for `merodi watch`. Without any `add` call, `watch` uses the `markdown` folder. See [Watching](hooks.html#watching).
+
+## merodi.set_gc_percent
+
+```lua
+merodi.set_gc_percent(200)
+```
+
+Sets the Go garbage collector percentage. Merodi sets it to `400` by default. A lower value uses less memory but collects more often.
 
 ## merodi.enable
 

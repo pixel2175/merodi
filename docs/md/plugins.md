@@ -24,8 +24,8 @@ merodi.enable.AutoHeadingID()
 merodi.jinja.set("site_name", "My Site")
 
 -- Code that runs while building
-merodi.hook("before_read", function()
-	merodi.log.info("reading " .. merodi.build.md_path.get())
+merodi.hook("before_read", function(page)
+	merodi.log.info("reading " .. page.mdpath)
 end)
 ```
 
@@ -39,9 +39,9 @@ The code at the top level of `main.lua` runs once. Functions you pass to `merodi
 | Pass data to templates                | `merodi.jinja.set`                                 |
 | Read project settings                 | `merodi.config`                                    |
 | Run code at a build step              | `merodi.hook`                                      |
-| Change the text of a page             | `merodi.build.content`                             |
+| Change the text of a page             | `page.content` in a hook                           |
 | Skip a page                           | `merodi.abort`                                     |
-| Change where a page is written        | `merodi.build.document_path`                       |
+| Change where a page is written        | `page.htmlpath` in a hook                          |
 | Convert Markdown to HTML in Lua       | `merodi.compile`                                   |
 | Watch more folders                    | `merodi.watch.add`                                 |
 | Print messages                        | `merodi.log`                                       |
@@ -71,7 +71,7 @@ Calling `merodi.enable` or `merodi.disable` with a name that does not exist is a
 
 ## Keep plugins quick
 
-`main.lua` is loaded on every command, and hooks run once per page. Do heavy work only when you need it, for example behind `merodi.action()` or `merodi.build.mode()`.
+`main.lua` is loaded on every command, and hooks run once per page. Do heavy work only when you need it, for example behind `merodi.action()` or `merodi.build_mode()`.
 
 {% endraw %}
 {% include "foot.md" %}

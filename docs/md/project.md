@@ -84,7 +84,7 @@ If a build step fails, Merodi prints the error and stops. Pages written before t
 
 ## Draft and release
 
-The only built-in difference between the two modes is the output folder. Plugins can read the mode with `merodi.build.mode()` and do different things, for example skip unfinished pages in a release build. See the [cookbook](cookbook.html).
+The only built-in difference between the two modes is the output folder. Plugins can read the mode with `merodi.build_mode()` and do different things, for example skip unfinished pages in a release build. See the [cookbook](cookbook.html).
 
 {% endraw %}
 {% include "foot.md" %}
