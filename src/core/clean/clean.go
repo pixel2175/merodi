@@ -16,7 +16,7 @@ func (self *Clean) Run(state *state.State, opt *parser.Option) (err error) {
 	defer Catch(&err)
 	self.State = state
 
-	if self.State.Build.Mode == config.Release {
+	if self.State.BuildMode == config.Release {
 		TryE(os.RemoveAll(self.State.Config.Tree.ReleaseDest))
 	} else {
 		TryE(os.RemoveAll(self.State.Config.Tree.DraftDest))

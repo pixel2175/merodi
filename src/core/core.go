@@ -26,7 +26,7 @@ func Run(opt *parser.Option) (err error) {
 	defer Catch(&err)
 	state := InitGlobals()
 	state.Action = opt.Action
-	state.Build.Mode = opt.Mode
+	state.BuildMode = opt.Mode
 
 	TryE(state.GoToProjectDir(opt.ProjectDir))
 	TryE(state.LoadConfig())

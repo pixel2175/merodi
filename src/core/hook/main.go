@@ -14,6 +14,11 @@ func (self *Hook) Run(state *state.State, opt *parser.Option) (err error) {
 	defer Catch(&err)
 	self.State = state
 
-	TryE(self.State.RunHook(opt.Hook, opt.Args...))
+	args := make([]any, len(opt.Args))
+	for i, a := range opt.Args {
+		args[i] = a
+	}
+
+	TryE(self.State.RunHook(opt.Hook, args...))
 	return
 }

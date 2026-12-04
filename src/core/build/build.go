@@ -24,7 +24,6 @@ type Build struct {
 func (self *Build) InitCompile() {
 	self.compile = &compile.Compile{State: self.state}
 	TryE(self.compile.Init())
-	self.compile.Build = &self.state.Build
 }
 
 func (self *Build) Visit(filepath string, entry fs.DirEntry, err error) (rerr error) {

@@ -1,6 +1,7 @@
 package state
 
 import (
+	"fmt"
 	"merodi/src/config"
 	. "merodi/src/config"
 	"merodi/src/core/build/compile/jinja"
@@ -9,15 +10,15 @@ import (
 
 	. "github.com/pixel2175/errs"
 
+	glua "github.com/pixel2175/gopher-lua"
 	"github.com/yuin/goldmark"
 	gparser "github.com/yuin/goldmark/parser"
-	glua "github.com/pixel2175/gopher-lua"
 )
 
 type State struct {
 	ProjectDir string
 	Config     Data
-	Build      Build
+	BuildMode  config.Mode
 	Jinja      map[string]any
 	Hooks      map[string]*glua.LFunction
 	Lua        Lua
@@ -29,13 +30,6 @@ type State struct {
 type Lua struct {
 	Context *glua.LState
 	Aborted bool
-}
-
-type Build struct {
-	MDPath  string
-	DocPath string
-	Content string
-	Mode    config.Mode
 }
 
 type Markdown struct {
@@ -53,7 +47,6 @@ func InitGlobals() State {
 		ProjectDir: "",
 		Config:     Data{},
 		Jinja:      make(map[string]any),
-		Build:      Build{},
 		Watch:      Watcher{},
 		Hooks:      make(map[string]*glua.LFunction),
 		Lua:        Lua{},
@@ -61,7 +54,7 @@ func InitGlobals() State {
 	}
 }
 
-func (s *State) RunHook(stage string, args ...string) (err error) {
+func (s *State) RunHook(stage string, args ...any) (err error) {
 	defer Catch(&err)
 	fn, ok := s.Hooks[stage]
 	if !ok {
@@ -70,12 +63,24 @@ func (s *State) RunHook(stage string, args ...string) (err error) {
 
 	s.Lua.Aborted = false
 
+	L := s.Lua.Context
 	luaArgs := make([]glua.LValue, len(args))
 	for i, arg := range args {
-		luaArgs[i] = glua.LString(arg)
+		switch v := arg.(type) {
+		case map[string]*string:
+			t := L.NewTable()
+			for k, p := range v {
+				t.RawSetString(k, glua.LString(*p))
+			}
+			luaArgs[i] = t
+		case string:
+			luaArgs[i] = glua.LString(v)
+		default:
+			luaArgs[i] = glua.LString(fmt.Sprint(v))
+		}
 	}
 
-	cerr := s.Lua.Context.CallByParam(glua.P{
+	cerr := L.CallByParam(glua.P{
 		Fn:      fn,
 		NRet:    0,
 		Protect: true,
@@ -85,5 +90,16 @@ func (s *State) RunHook(stage string, args ...string) (err error) {
 		TryE(utils.ErrAborted)
 	}
 	TryE(cerr)
+
+	for i, arg := range args {
+		if m, ok := arg.(map[string]*string); ok {
+			t := luaArgs[i].(*glua.LTable)
+			for k, p := range m {
+				if str, ok := t.RawGetString(k).(glua.LString); ok {
+					*p = string(str)
+				}
+			}
+		}
+	}
 	return
 }

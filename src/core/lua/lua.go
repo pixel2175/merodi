@@ -53,7 +53,7 @@ func (self *Lua) loadFile(path string) (err error) {
 func (self *Lua) registerMerodi() {
 	self.Merodi = self.State.Lua.Context.NewTable()
 	self.registerAction()
-	self.registerBuild()
+	self.registerBuildMode()
 	self.registerCompile()
 	self.registerConfig()
 	self.registerDisable()
