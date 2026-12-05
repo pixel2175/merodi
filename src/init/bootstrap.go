@@ -2,8 +2,10 @@ package init
 
 import (
 	"embed"
+	"errors"
 	"io/fs"
 	"merodi/src/config"
+	"merodi/src/utils/log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -27,29 +29,39 @@ func (init *Init) CreateDirectories(tree config.Tree) (err error) {
 	return
 }
 
-func (init *Init) CreateFiles(tree config.Tree) (err error) {
-	defer Catch(&err)
+func (init *Init) bootstrapFiles(tree config.Tree) (files map[string]string, err error) {
 	dirs := map[string]string{
 		"markdown":  tree.Markdown,
 		"templates": tree.Templates,
 		"plugins":   tree.Plugins,
 	}
 
-	TryE(fs.WalkDir(bootstrapFS, "bootstrap", func(p string, d fs.DirEntry, err error) error {
+	files = map[string]string{}
+	err = fs.WalkDir(bootstrapFS, "bootstrap", func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
 		group, name, _ := strings.Cut(strings.TrimPrefix(p, "bootstrap/"), "/")
-		data, err := bootstrapFS.ReadFile(p)
-		if err != nil {
-			return err
+		files[p] = filepath.Join(init.ProjectDir, dirs[group], name)
+		return nil
+	})
+	return
+}
+
+func (init *Init) CreateFiles(tree config.Tree) (err error) {
+	defer Catch(&err)
+
+	for src, dest := range TryV(init.bootstrapFiles(tree)) {
+		if _, statErr := os.Lstat(dest); statErr == nil {
+			log.Warn("%s already exists, keeping it", dest)
+			continue
+		} else if !errors.Is(statErr, fs.ErrNotExist) {
+			TryE(statErr)
 		}
-		dest := filepath.Join(init.ProjectDir, dirs[group], name)
-		if err := os.MkdirAll(filepath.Dir(dest), 0755); err != nil {
-			return err
-		}
-		return os.WriteFile(dest, data, 0644)
-	}))
+		data := TryV(bootstrapFS.ReadFile(src))
+		TryE(os.MkdirAll(filepath.Dir(dest), 0755))
+		TryE(os.WriteFile(dest, data, 0644))
+	}
 
 	return
 }
