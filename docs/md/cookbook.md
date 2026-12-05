@@ -93,8 +93,8 @@ Built on {{ built }}.
 `watch` calls your hook and you run the build:
 
 ```lua
-merodi.watch.add("src/md")
-merodi.watch.add("src/templates")
+merodi.watch.add_recursive("src/md")
+merodi.watch.add_recursive("src/templates")
 
 merodi.hook("on_file_changed", function(mode, path)
 	if mode:find("WRITE") then
@@ -103,7 +103,7 @@ merodi.hook("on_file_changed", function(mode, path)
 end)
 ```
 
-Run `merodi watch` in one terminal. Add one `merodi.watch.add` per subfolder, because folders are not watched recursively.
+Run `merodi watch` in one terminal. `add_recursive` also watches the subfolders.
 
 ## Deploy with your own command
 

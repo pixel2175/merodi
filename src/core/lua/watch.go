@@ -7,5 +7,6 @@ import (
 func watchModule(st *state.State) any {
 	return M{
 		"add": func(path string) { st.Watch.Add = append(st.Watch.Add, path) },
+		"add_recursive": func(path string) { st.Watch.Recursive = append(st.Watch.Recursive, path) },
 	}
 }

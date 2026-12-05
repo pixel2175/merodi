@@ -40,6 +40,7 @@ type Markdown struct {
 
 type Watcher struct {
 	Add []string
+	Recursive []string
 }
 
 func InitGlobals() State {

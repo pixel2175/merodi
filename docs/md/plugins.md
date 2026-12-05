@@ -43,7 +43,7 @@ The code at the top level of `main.lua` runs once. Functions you pass to `merodi
 | Skip a page                           | `merodi.abort`                                     |
 | Change where a page is written        | `page.htmlpath` in a hook                          |
 | Convert Markdown to HTML in Lua       | `merodi.compile`                                   |
-| Watch more folders                    | `merodi.watch.add`                                 |
+| Watch more paths                      | `merodi.watch.add`, `merodi.watch.add_recursive`   |
 | Print messages                        | `merodi.log`                                       |
 
 All of these are described in the [Lua API](api.html).

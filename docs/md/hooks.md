@@ -97,15 +97,15 @@ Each word after the hook name is passed to the function as a string. A name with
 merodi watch
 ```
 
-`merodi watch` watches the `markdown` folder, or the folders you add with `merodi.watch.add(path)` in `main.lua`. When something changes it calls `on_file_changed(mode, path)`. `mode` is the event: `CREATE`, `WRITE`, `REMOVE`, `RENAME` or `CHMOD`. Repeated events for the same file within 100 ms are ignored.
+`merodi watch` watches the `markdown` folder, or the paths you add with `merodi.watch.add(path)` and `merodi.watch.add_recursive(path)` in `main.lua`. When something changes it calls `on_file_changed(mode, path)`. `mode` is the event: `CREATE`, `WRITE`, `REMOVE`, `RENAME` or `CHMOD`. Repeated events for the same file within 100 ms are ignored.
 
-Watching a folder does not include its subfolders. Add each folder you care about.
+`add` does not include subfolders, and neither does the default `markdown` folder. `add_recursive` includes all subfolders, including ones created while watching.
 
 Merodi does not rebuild by itself on a change. Do that in the hook, for example by running `merodi build`:
 
 ```lua
-merodi.watch.add("src/md")
-merodi.watch.add("src/templates")
+merodi.watch.add_recursive("src/md")
+merodi.watch.add_recursive("src/templates")
 
 merodi.hook("on_file_changed", function(mode, path)
 	if mode:find("WRITE") then

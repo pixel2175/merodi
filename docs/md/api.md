@@ -20,6 +20,7 @@ Everything lives in the global table `merodi`. Paths are relative to the project
 | `merodi.log.*`                     | Print messages                                |
 | `merodi.compile.*`                 | Convert Markdown from Lua                     |
 | `merodi.watch.add(path)`           | Watch another path                            |
+| `merodi.watch.add_recursive(path)` | Watch a folder and its subfolders             |
 | `merodi.set_gc_percent(n)`         | Tune the Go garbage collector                 |
 | `merodi.enable.*`, `merodi.disable.*` | Markdown features and attribute filters    |
 
@@ -110,10 +111,14 @@ Neither wraps the result in a full document. Trailing newlines are removed.
 ## merodi.watch
 
 ```lua
-merodi.watch.add("src/md")
+merodi.watch.add("config.toml")
+merodi.watch.add_recursive("src/md")
 ```
 
-Adds a path for `merodi watch`. Without any `add` call, `watch` uses the `markdown` folder. See [Watching](hooks.html#watching).
+- `add(path)` watches a file, or a folder without its subfolders
+- `add_recursive(path)` watches a folder and all its subfolders, including ones created later
+
+Without any `add` or `add_recursive` call, `watch` uses the `markdown` folder, without its subfolders. A path that does not exist is an error. See [Watching](hooks.html#watching).
 
 ## merodi.set_gc_percent
 
