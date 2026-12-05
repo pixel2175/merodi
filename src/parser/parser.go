@@ -1,8 +1,11 @@
 package parser
 
 import (
+	"errors"
 	"fmt"
 	"merodi/src/config"
+	"slices"
+	"strings"
 )
 
 type Action string
@@ -33,6 +36,7 @@ type Option struct {
 	ProjectDir string
 	Hook       string
 	Args       []string
+	Err error
 }
 
 func Parse(raw []string) Option {
@@ -49,10 +53,12 @@ func Parse(raw []string) Option {
 			opt.Action = Version
 			return opt
 		case "-C":
-			if i+1 < len(raw) {
-				i++
-				opt.ProjectDir = raw[i]
+			if i+1 >= len(raw) {
+				opt.Err = errors.New("-C needs a folder")
+				return opt
 			}
+			i++
+			opt.ProjectDir = raw[i]
 		default:
 			args = append(args, arg)
 		}
@@ -62,15 +68,21 @@ func Parse(raw []string) Option {
 		return opt
 	}
 
+	if strings.HasPrefix(args[0], "-") {
+		opt.Err = fmt.Errorf("unknown option %q", args[0])
+		return opt
+	}
+
 	action, ok := names[args[0]]
 	if !ok {
+		opt.Err = fmt.Errorf("unknown command %q", args[0])
 		return opt
 	}
 	opt.Action, args = action, args[1:]
 
 	if opt.Action == Hook {
 		if len(args) == 0 {
-			opt.Action = Help
+			opt.Err = errors.New("hook needs a name")
 			return opt
 		}
 		opt.Hook, args = args[0], args[1:]
@@ -78,6 +90,19 @@ func Parse(raw []string) Option {
 
 	if opt.Action != Hook && opt.ProjectDir == "" && len(args) > 0 {
 		opt.ProjectDir, args = args[0], args[1:]
+	}
+
+	if opt.Action != Hook {
+		for _, arg := range raw {
+			if strings.HasPrefix(arg, "-") && !slices.Contains([]string{"--release", "-C"}, arg) {
+				opt.Err = fmt.Errorf("unknown option %q", arg)
+				return opt
+			}
+		}
+		if len(args) > 0 {
+			opt.Err = fmt.Errorf("unexpected argument %q", args[0])
+			return opt
+		}
 	}
 
 	opt.Args = args

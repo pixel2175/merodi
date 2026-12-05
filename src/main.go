@@ -17,6 +17,10 @@ func main() {
 
 	opt := parser.Parse(os.Args[1:])
 
+	if opt.Err != nil {
+		log.Die("%v (see `merodi --help`)", opt.Err)
+	}
+
 	switch opt.Action {
 	case parser.Help:
 		parser.PrintHelp()
