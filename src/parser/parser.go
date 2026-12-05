@@ -121,7 +121,7 @@ USAGE:
 COMMANDS:
   init, new           Create a new project
   build               Build the site
-  watch               Rebuild on file changes
+  watch               Run hooks on file changes
   clean               Remove build output
   hook <name> [args]  Run a hook
   version             Show version

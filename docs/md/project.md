@@ -49,6 +49,8 @@ Before running anything, Merodi changes its working directory to the project roo
   release_dest = "build/release"
 ```
 
+A key that is left out keeps its default. Unknown keys and empty folder paths are errors.
+
 ### [project]
 
 | Key           | Meaning                                                                                  |
@@ -67,6 +69,8 @@ Before running anything, Merodi changes its working directory to the project roo
 | `draft_dest`   | Output folder for `merodi build`.                         |
 | `release_dest` | Output folder for `merodi build --release`.               |
 
+`draft_dest` and `release_dest` are deleted by `merodi clean`, so each must be a folder inside the project that does not overlap `markdown`, `templates`, `plugins` or `.git`. Merodi refuses to run otherwise.
+
 Plugins can read all of these values, see the [Lua API](api.html).
 
 ## How files are built
@@ -75,12 +79,19 @@ Merodi walks the `markdown` folder and handles each file by its extension:
 
 - `name.md` is compiled and written as `name.html`, in the same relative folder
 - any other file is copied unchanged, with its permissions
+- hidden files and folders (`.env`, `.git`) and editor backups (`file~`, `#file#`) are skipped, except `.well-known`, `.htaccess` and `.nojekyll`
+
+If two sources would produce the same file, such as `a.md` and `a.html`, the build reports an error.
 
 So `src/md/guide/setup.md` becomes `build/draft/guide/setup.html`, and `src/md/static/style.css` becomes `build/draft/static/style.css`. Folders are created as needed.
 
 Links are not rewritten. A link to another page must point at the `.html` file, for example `[Setup](guide/setup.html)`.
 
-If a build step fails, Merodi prints the error and stops. Pages written before the error stay in the output folder.
+If a page fails, Merodi prints the error, builds the remaining pages, and exits with status 1.
+
+## Removed pages
+
+Merodi records the files it builds in `.merodi/` (add it to your `.gitignore`). When a source is deleted, renamed or skipped with `merodi.abort()`, the next successful build removes its old output. Files that Merodi did not write are left alone. If you are upgrading, run `merodi clean` once to drop outputs from earlier versions.
 
 ## Draft and release
 

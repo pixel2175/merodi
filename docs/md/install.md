@@ -54,7 +54,6 @@ This prints `Merodi 0.5.2`, followed by ` (git: <commit>)` when you built from a
 | `make install`   | Build, then copy the binary to `PREFIX`                |
 | `make uninstall` | Delete the installed binary                            |
 | `make clean`     | Delete the local `./merodi` binary                     |
-| `make test w=ARGS` | Build, clear the screen, run `./merodi ARGS`         |
 
 ## Uninstall
 

@@ -9,7 +9,7 @@
 merodi <command> [args] [options]
 ```
 
-Running `merodi` with no command, an unknown command, or `-h` prints the help text.
+Running `merodi` with no command or with `-h` prints the help text. An unknown command, unknown option or extra argument is an error with exit status 1.
 
 ## Commands
 
@@ -39,7 +39,7 @@ Options can go anywhere in the command line.
 merodi init -C blog
 ```
 
-Creates `config.toml` and the `src/md`, `src/templates` and `src/plugins` folders, with a starter page, template and plugin. The folder is created if it is missing. Fails if `config.toml` is already there. See [Quick start](quickstart.html).
+Creates `config.toml` and the `src/md`, `src/templates` and `src/plugins` folders, with a starter page, template and plugin. The folder is created if it is missing. Fails if `config.toml` is already there. Other files that already exist are kept, not overwritten. See [Quick start](quickstart.html).
 
 ## build
 
@@ -49,7 +49,7 @@ merodi build --release
 merodi build -C blog --release
 ```
 
-Builds every file under the `markdown` folder into `draft_dest`, or into `release_dest` with `--release`. Runs your plugins and hooks. Stops at the first error. See [Build and hooks](hooks.html).
+Builds every file under the `markdown` folder into `draft_dest`, or into `release_dest` with `--release`. Runs your plugins and hooks. A page that fails is reported and the build goes on, then exits with status 1. See [Build and hooks](hooks.html).
 
 ## watch
 
@@ -75,7 +75,7 @@ merodi hook <name> [args]
 merodi hook deploy me@example.com:/var/www
 ```
 
-Calls the Lua function registered with `merodi.hook("<name>", ...)` and passes the extra words as strings. Needs a name, otherwise it prints the help.
+Calls the Lua function registered with `merodi.hook("<name>", ...)` and passes the extra words as strings. Needs a name.
 
 ## version
 
@@ -101,7 +101,7 @@ USAGE:
 COMMANDS:
   init, new           Create a new project
   build               Build the site
-  watch               Rebuild on file changes
+  watch               Run hooks on file changes
   clean               Remove build output
   hook <name> [args]  Run a hook
   version             Show version

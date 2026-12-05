@@ -114,15 +114,13 @@ While a page renders, the variable `document` holds what the tags have set so fa
 
 ## Showing Jinja code
 
-To print template syntax as text, wrap it in `raw`:
+Fenced code blocks and `inline code` in a page are never run as Jinja, so template syntax there is shown as written:
 
-{% endraw %}
 ```jinja
-{{ "{% raw %}" }}
-{{ "{% document title=\"x\" %}" }}
-{{ "{% endraw %}" }}
+{% document title="x" %}
 ```
-{% raw %}
+
+Indented code blocks, included template files and ordinary text are still run. To show template syntax in those places, wrap it in a `raw` block.
 
 ## Errors
 

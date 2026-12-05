@@ -106,17 +106,13 @@ A page with a `{% document %}` tag becomes a full HTML document. A page without 
 
 ## Jinja inside Markdown
 
-Jinja runs before Markdown, so `{{ ... }}`, `{% ... %}` and `{# ... #}` in your text are always read by Jinja. To write them literally, wrap the text in a `raw` block:
+Jinja runs before Markdown, so `{{ ... }}`, `{% ... %}` and `{# ... #}` in your text are read by Jinja. Fenced code blocks and `inline code` are the exception and are shown as written:
 
-{% endraw %}
 ```jinja
-{{ "{% raw %}" }}
-Use {{ "{{ name }}" }} to print a variable.
-{{ "{% endraw %}" }}
+Use {{ name }} to print a variable.
 ```
-{% raw %}
 
-That is how this site shows template code.
+To show template syntax outside code, wrap it in a `raw` block.
 
 {% endraw %}
 {% include "foot.md" %}
