@@ -95,6 +95,8 @@ func toGo(v glua.LValue, seen map[*glua.LTable]bool) any {
 			return int(f)
 		}
 		return float64(v)
+	case *glua.LFunction:
+		return v
 	case *glua.LUserData:
 		return v.Value
 	case *glua.LTable:
