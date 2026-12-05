@@ -1,0 +1,25 @@
+package lua
+
+import (
+	"merodi/src/core/state"
+)
+
+type module func(st *state.State) any
+
+var modules = map[string]module{
+	"compile": compileModule,
+	"config":  configModule,
+	"disable": disableModule,
+	"enable":  enableModule,
+	"jinja":   jinjaModule,
+	"log":     logModule,
+	"watch":   watchModule,
+}
+
+func api(st *state.State) M {
+	m := coreFuncs(st)
+	for name, build := range modules {
+		m[name] = build(st)
+	}
+	return m
+}

@@ -1,32 +1,27 @@
 package lua
 
 import (
-	. "github.com/pixel2175/errs"
-	"merodi/src/core/build/compile"
 	"strings"
 
-	glua "github.com/pixel2175/gopher-lua"
+	"merodi/src/core/build/compile"
+	"merodi/src/core/state"
+
+	. "github.com/pixel2175/errs"
 )
 
-func (self *Lua) registerCompile() {
-	c := &compile.Compile{State: self.State}
+func compileModule(st *state.State) any {
+	c := &compile.Compile{State: st}
 	TryE(c.Init())
 
-	compileTable := self.Context.NewTable()
-
-	compileTable.RawSetString("convert", self.Context.NewFunction(func(L *glua.LState) int {
-		c.Build.Content = L.ToString(1)
-		L.Push(glua.LString(strings.TrimRight(c.Convert(), "\n")))
-		return 1
-	}))
-
-	compileTable.RawSetString("mdtohtml", self.Context.NewFunction(func(L *glua.LState) int {
-		defer c.Reset()
-		md := L.ToString(1)
-		html := TryV(c.MD.MdToDoc(md))
-		L.Push(glua.LString(strings.TrimRight(html, "\n")))
-		return 1
-	}))
-
-	self.Merodi.RawSetString("compile", compileTable)
+	return M{
+		"convert": func(md string) string {
+			prev := c.Build
+			defer func() { c.Build = prev }()
+			c.Build.Content = md
+			return strings.TrimRight(c.Convert(), "\n")
+		},
+		"mdtohtml": func(md string) string {
+			return strings.TrimRight(TryV(c.MD.MdToDoc(md)), "\n")
+		},
+	}
 }

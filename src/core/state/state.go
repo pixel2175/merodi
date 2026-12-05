@@ -95,9 +95,12 @@ func (s *State) RunHook(stage string, args ...any) (err error) {
 		if m, ok := arg.(map[string]*string); ok {
 			t := luaArgs[i].(*glua.LTable)
 			for k, p := range m {
-				if str, ok := t.RawGetString(k).(glua.LString); ok {
-					*p = string(str)
+				v := t.RawGetString(k)
+				str, ok := v.(glua.LString)
+				if !ok {
+					TryE(fmt.Errorf("hook %q: %s must be a string, got %s", stage, k, v.Type()))
 				}
+				*p = string(str)
 			}
 		}
 	}

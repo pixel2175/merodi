@@ -6,10 +6,10 @@ merodi.enable.HTMLAttr()
 -- Build
 if merodi.action() == "build" then
 	merodi.log.info("Start Building")
-	merodi.log.info("mode: " .. merodi.build.mode())
+	merodi.log.info("mode: " .. merodi.build_mode())
 
-	merodi.hook("before_read", function()
-		merodi.log.info("Building: " .. merodi.build.md_path.get())
+	merodi.hook("before_read", function(page)
+		merodi.log.info("Building: " .. page.mdpath)
 	end)
 
 end

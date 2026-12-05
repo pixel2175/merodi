@@ -1,27 +1,18 @@
 package lua
 
 import (
-	lua "github.com/pixel2175/gopher-lua"
+	"merodi/src/core/state"
 )
 
-func (self *Lua) registerJinja() {
-	jinja := self.State.Lua.Context.NewTable()
-	self.State.Lua.Context.SetFuncs(jinja, map[string]lua.LGFunction{
-		"set": self.luaJinjaSet,
-		"get": self.luaJinjaGet,
-	})
-	self.Merodi.RawSetString("jinja", jinja)
-}
-
-func (self *Lua) luaJinjaSet(L *lua.LState) int {
-	key := L.ToString(1)
-	value := gluaToGo(L.Get(2))
-	self.State.Jinja[key] = value
-	return 0
-}
-
-func (self *Lua) luaJinjaGet(L *lua.LState) int {
-	key := L.ToString(1)
-	L.Push(goToGlua(self.State.Jinja[key]))
-	return 1
+func jinjaModule(st *state.State) any {
+	return M{
+		"get": func(key string) any { return st.Jinja[key] },
+		"set": func(key string, value any) {
+			if value == nil {
+				delete(st.Jinja, key)
+				return
+			}
+			st.Jinja[key] = value
+		},
+	}
 }

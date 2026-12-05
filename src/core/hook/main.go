@@ -1,6 +1,7 @@
 package hook
 
 import (
+	"fmt"
 	. "github.com/pixel2175/errs"
 	"merodi/src/core/state"
 	"merodi/src/parser"
@@ -13,6 +14,10 @@ type Hook struct {
 func (self *Hook) Run(state *state.State, opt *parser.Option) (err error) {
 	defer Catch(&err)
 	self.State = state
+
+	if _, ok := state.Hooks[opt.Hook]; !ok {
+		TryE(fmt.Errorf("hook %q is not registered", opt.Hook))
+	}
 
 	args := make([]any, len(opt.Args))
 	for i, a := range opt.Args {
