@@ -18,15 +18,17 @@ func GetProjectDir(dir string) (string, error) {
 func SetProjectDir(dir string) (string, error) {
 	projectPath := TryV(GetProjectDir(dir))
 
-	for projectPath != "/" {
+	for {
 		if IsProjectExists(projectPath) {
 			return projectPath, nil
 		}
 
-		projectPath = filepath.Dir(projectPath)
+		parent := filepath.Dir(projectPath)
+		if parent == projectPath {
+			return "", os.ErrNotExist
+		}
+		projectPath = parent
 	}
-
-	return "", os.ErrNotExist
 }
 
 func IsProjectExists(path string) bool {
