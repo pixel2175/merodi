@@ -20,6 +20,7 @@ func (self *State) LoadConfig() (err error) {
 	var cfg config.Config
 	cfg.ProjectDir = self.ProjectDir
 	TryE(cfg.Read())
+	TryE(cfg.Data.Tree.ValidateOutput(self.ProjectDir))
 	self.Config = cfg.Data
 	return
 }
