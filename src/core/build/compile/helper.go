@@ -3,6 +3,8 @@ package compile
 import (
 	. "github.com/pixel2175/errs"
 	"path/filepath"
+
+	. "merodi/src/core/build/compile/markdown"
 )
 
 func (self *Compile) hook(name string, args ...any) {
@@ -35,6 +37,8 @@ func (self *Compile) convertToDoc() {
 
 func (self *Compile) applyJinja() {
 	self.Jinja.Data = self.State.Jinja
+	self.Build.Content = self.MD.ProtectCode(self.Build.Content)
 	TryE(self.Jinja.JinjaHandler(&self.Build.Content))
+	self.Build.Content = RestoreCode(self.Build.Content)
 	self.hook("apply_doc_jinja", map[string]*string{"mdpath": &self.Build.MDPath, "htmlpath": &self.Build.DocPath, "content": &self.Build.Content})
 }
