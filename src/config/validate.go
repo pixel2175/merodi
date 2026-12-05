@@ -6,6 +6,19 @@ import (
 	"strings"
 )
 
+func (t Tree) validateSources() error {
+	for _, src := range []struct{ key, dir string }{
+		{"markdown", t.Markdown},
+		{"templates", t.Templates},
+		{"plugins", t.Plugins},
+	} {
+		if src.dir == "" {
+			return fmt.Errorf("config.toml: %s must not be empty", src.key)
+		}
+	}
+	return nil
+}
+
 func (t Tree) ValidateOutput(projectDir string) error {
 	root := resolve(projectDir, ".")
 	sources := []struct{ key, dir string }{
@@ -31,9 +44,6 @@ func (t Tree) ValidateOutput(projectDir string) error {
 		}
 
 		for _, src := range sources {
-			if src.dir == "" {
-				continue
-			}
 			path := resolve(root, src.dir)
 			if contains(path, dest) || contains(dest, path) {
 				return fmt.Errorf("config.toml: %s = %q overlaps the %s folder %q", out.key, out.dir, src.key, src.dir)
