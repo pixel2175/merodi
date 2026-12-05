@@ -39,6 +39,13 @@ func (self *Build) Visit(filepath string, entry fs.DirEntry, err error) (rerr er
 
 	TryE(err)
 
+	if filepath != self.state.Config.Tree.Markdown && isIgnored(entry.Name()) {
+		if entry.IsDir() {
+			return fs.SkipDir
+		}
+		return
+	}
+
 	info := TryV(os.Stat(filepath))
 	if info.IsDir() || !self.isSource(entry) {
 		return
