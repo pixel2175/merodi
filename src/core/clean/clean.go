@@ -1,7 +1,9 @@
 package clean
 
 import (
+	"errors"
 	. "github.com/pixel2175/errs"
+	"io/fs"
 	"merodi/src/config"
 	"merodi/src/core/state"
 	"merodi/src/parser"
@@ -16,10 +18,14 @@ func (self *Clean) Run(state *state.State, opt *parser.Option) (err error) {
 	defer Catch(&err)
 	self.State = state
 
+	dest := self.State.Config.Tree.DraftDest
 	if self.State.BuildMode == config.Release {
-		TryE(os.RemoveAll(self.State.Config.Tree.ReleaseDest))
-	} else {
-		TryE(os.RemoveAll(self.State.Config.Tree.DraftDest))
+		dest = self.State.Config.Tree.ReleaseDest
+	}
+	TryE(os.RemoveAll(dest))
+
+	if err := os.Remove(config.ManifestPath(self.State.BuildMode)); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		TryE(err)
 	}
 	return
 }

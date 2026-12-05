@@ -59,6 +59,11 @@ func (self *Config) DefaultData() {
 	}
 }
 
+// ManifestPath is the record of the files built in mode, relative to the project.
+func ManifestPath(mode Mode) string {
+	return filepath.Join(".merodi", ModeToString(mode)+".files")
+}
+
 func ModeToString(mode Mode) string {
 	switch mode {
 	case Release:
