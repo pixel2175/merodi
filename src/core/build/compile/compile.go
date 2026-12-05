@@ -18,6 +18,7 @@ type Compile struct {
 	Jinja JinjaEngine
 	MD    Markdown
 	Build BuildMeta
+	Claim func(source, dest string) error
 }
 
 func (self *Compile) Init() (err error) {
@@ -45,6 +46,9 @@ func (self *Compile) Run(mdfile string) (err error) {
 
 	self.Convert()
 	self.hook("before_write", map[string]*string{"mdpath": &self.Build.MDPath, "htmlpath": &self.Build.DocPath, "content": &self.Build.Content})
+	if self.Claim != nil {
+		TryE(self.Claim(self.Build.MDPath, self.Build.DocPath))
+	}
 	TryE(self.WriteDoc(self.Build.Content))
 	self.hook("after_write", map[string]*string{"mdpath": &self.Build.MDPath, "htmlpath": &self.Build.DocPath})
 	return

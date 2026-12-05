@@ -2,6 +2,7 @@ package build
 
 import (
 	"errors"
+	"fmt"
 	"io/fs"
 	"merodi/src/core/build/compile"
 	"merodi/src/core/state"
@@ -19,10 +20,19 @@ type Build struct {
 	state   *state.State
 	compile *compile.Compile
 	failed  int
+	written map[string]string
+}
+
+func (self *Build) claim(source, dest string) error {
+	if other, ok := self.written[dest]; ok {
+		return fmt.Errorf("%s and %s would both be written to %s", other, source, dest)
+	}
+	self.written[dest] = source
+	return nil
 }
 
 func (self *Build) InitCompile() {
-	self.compile = &compile.Compile{State: self.state}
+	self.compile = &compile.Compile{State: self.state, Claim: self.claim}
 	TryE(self.compile.Init())
 }
 
@@ -55,6 +65,7 @@ func (self *Build) Visit(filepath string, entry fs.DirEntry, err error) (rerr er
 		TryE(self.compile.Run(filepath))
 	} else {
 		self.compile.ResolvePaths(filepath)
+		TryE(self.claim(self.compile.Build.MDPath, self.compile.Build.DocPath))
 		TryE(path.CopyFile(self.compile.Build.MDPath, self.compile.Build.DocPath))
 	}
 
@@ -65,6 +76,7 @@ func (self *Build) Run(state *state.State, opt *parser.Option) (err error) {
 	defer Catch(&err)
 
 	self.state = state
+	self.written = map[string]string{}
 	self.InitCompile()
 
 	TryE(self.walkAndBuild())
