@@ -48,8 +48,11 @@ func (self *JinjaEngine) JinjaHandler(html_content *string) (err error) {
 			*err = fmt.Errorf("Jinja runtime error at line %d, column %d:\n  %s",
 				runtimeErr.Line, runtimeErr.Column, msg)
 		} else if syntaxErr, ok := errors.AsType[*parser.SyntaxError](*err); ok {
-			*err = fmt.Errorf("Jinja syntax error at line %d, column %d:\n  %s",
-				syntaxErr.Line, syntaxErr.Column, syntaxErr.Message)
+			where := ""
+			if syntaxErr.Line > 0 {
+				where = fmt.Sprintf(" at line %d, column %d", syntaxErr.Line, syntaxErr.Column)
+			}
+			*err = fmt.Errorf("Jinja syntax error%s:\n  %s", where, syntaxErr.Message)
 		}
 	})
 

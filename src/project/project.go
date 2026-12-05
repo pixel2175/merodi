@@ -1,6 +1,7 @@
 package project
 
 import (
+	"fmt"
 	. "github.com/pixel2175/errs"
 	"merodi/src/utils/path"
 	"os"
@@ -18,6 +19,7 @@ func GetProjectDir(dir string) (string, error) {
 func SetProjectDir(dir string) (string, error) {
 	projectPath := TryV(GetProjectDir(dir))
 
+	start := projectPath
 	for {
 		if IsProjectExists(projectPath) {
 			return projectPath, nil
@@ -25,7 +27,7 @@ func SetProjectDir(dir string) (string, error) {
 
 		parent := filepath.Dir(projectPath)
 		if parent == projectPath {
-			return "", os.ErrNotExist
+			return "", fmt.Errorf("no config.toml in %s or any parent folder (run `merodi init` to create a project): %w", start, os.ErrNotExist)
 		}
 		projectPath = parent
 	}
