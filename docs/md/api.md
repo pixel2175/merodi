@@ -66,9 +66,9 @@ merodi.jinja.set("key", value)
 merodi.jinja.get("key")
 ```
 
-`set` takes a string, number, boolean or table. A Lua list becomes a Jinja list, any other table a mapping. Use it as `{{ key }}` in pages.
+`set` takes a string, number, boolean or table. A Lua list becomes a Jinja list, any other table a mapping. `set(key, nil)` removes the key. Functions and self-referencing tables are an error. Use it as `{{ key }}` in pages.
 
-`get` returns strings, numbers and booleans. It returns `nil` for a missing key and for table values.
+`get` returns a copy of the value, or `nil` for a missing key.
 
 ## merodi.config
 
