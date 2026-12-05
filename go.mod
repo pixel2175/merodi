@@ -1,11 +1,11 @@
 module merodi
 
-go 1.27.1
+go 1.26.0
 
 require (
 	github.com/BurntSushi/toml v1.6.0
 	github.com/fsnotify/fsnotify v1.10.1
-	github.com/pixel2175/errs v0.0.0-20261027160727-48f3c51659e3
+	github.com/pixel2175/errs v0.0.0-20261205200616-6fcc4cf99d67
 	github.com/pixel2175/gonja/v2 v2.0.0-20261129151515-f87c069d950a
 	github.com/pixel2175/gopher-lua v0.0.0-20261203223027-e2ffc11e4cec
 	github.com/yuin/goldmark v1.8.6
