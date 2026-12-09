@@ -16,7 +16,7 @@ import (
 
 type State struct {
 	ProjectDir string
-	Config     Data
+	Config     config.Data
 	BuildMode  config.Mode
 	Jinja      map[string]any
 	Hooks      map[string]*glua.LFunction
@@ -45,7 +45,7 @@ type Watcher struct {
 func InitGlobals() State {
 	return State{
 		ProjectDir: "",
-		Config:     Data{},
+		Config:     config.Data{},
 		Jinja:      make(map[string]any),
 		Watch:      Watcher{},
 		Hooks:      make(map[string]*glua.LFunction),
