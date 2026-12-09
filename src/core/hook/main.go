@@ -3,8 +3,8 @@ package hook
 import (
 	"fmt"
 	. "github.com/pixel2175/errs"
-	"merodi/src/core/state"
-	"merodi/src/parser"
+	"github.com/pixel2175/merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/parser"
 )
 
 type Hook struct {

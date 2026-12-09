@@ -4,7 +4,7 @@ import (
 	. "github.com/pixel2175/errs"
 	"path/filepath"
 
-	. "merodi/src/core/build/compile/markdown"
+	. "github.com/pixel2175/merodi/src/core/build/compile/markdown"
 )
 
 func (self *Compile) hook(name string, args ...any) {

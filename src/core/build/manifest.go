@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"merodi/src/config"
+	"github.com/pixel2175/merodi/src/config"
 
 	. "github.com/pixel2175/errs"
 )

@@ -3,7 +3,7 @@ package parser
 import (
 	"errors"
 	"fmt"
-	"merodi/src/config"
+	"github.com/pixel2175/merodi/src/config"
 	"slices"
 	"strings"
 )

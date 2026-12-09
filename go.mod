@@ -1,4 +1,4 @@
-module merodi
+module github.com/pixel2175/merodi
 
 go 1.26.0
 

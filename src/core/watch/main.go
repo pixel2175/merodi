@@ -2,9 +2,9 @@ package watch
 
 import (
 	"errors"
-	"merodi/src/core/state"
-	"merodi/src/parser"
-	"merodi/src/utils"
+	"github.com/pixel2175/merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/parser"
+	"github.com/pixel2175/merodi/src/utils"
 	"os"
 	"path/filepath"
 	"time"

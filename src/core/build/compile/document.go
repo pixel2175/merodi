@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"merodi/src/config"
+	"github.com/pixel2175/merodi/src/config"
 )
 
 func (self *Compile) destRoot() string {

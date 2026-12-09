@@ -3,9 +3,9 @@ package init
 import (
 	"errors"
 	. "github.com/pixel2175/errs"
-	"merodi/src/config"
-	"merodi/src/project"
-	"merodi/src/utils/log"
+	"github.com/pixel2175/merodi/src/config"
+	"github.com/pixel2175/merodi/src/project"
+	"github.com/pixel2175/merodi/src/utils/log"
 )
 
 type Init struct {

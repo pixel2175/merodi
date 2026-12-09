@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"runtime/debug"
 
-	"merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/state"
 
 	. "github.com/pixel2175/errs"
 	glua "github.com/pixel2175/gopher-lua"

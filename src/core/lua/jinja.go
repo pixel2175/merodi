@@ -2,7 +2,7 @@ package lua
 
 import (
 	"fmt"
-	"merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/state"
 
 	. "github.com/pixel2175/errs"
 	"github.com/pixel2175/gonja/v2/exec"

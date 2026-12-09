@@ -2,8 +2,8 @@ package state
 
 import (
 	. "github.com/pixel2175/errs"
-	"merodi/src/config"
-	"merodi/src/project"
+	"github.com/pixel2175/merodi/src/config"
+	"github.com/pixel2175/merodi/src/project"
 	"os"
 )
 

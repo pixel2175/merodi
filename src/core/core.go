@@ -2,13 +2,13 @@ package core
 
 import (
 	. "github.com/pixel2175/errs"
-	"merodi/src/core/build"
-	"merodi/src/core/clean"
-	"merodi/src/core/hook"
-	"merodi/src/core/lua"
-	. "merodi/src/core/state"
-	"merodi/src/core/watch"
-	"merodi/src/parser"
+	"github.com/pixel2175/merodi/src/core/build"
+	"github.com/pixel2175/merodi/src/core/clean"
+	"github.com/pixel2175/merodi/src/core/hook"
+	"github.com/pixel2175/merodi/src/core/lua"
+	. "github.com/pixel2175/merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/watch"
+	"github.com/pixel2175/merodi/src/parser"
 )
 
 type Action interface {

@@ -1,8 +1,8 @@
 package lua
 
 import (
-	"merodi/src/core/state"
-	"merodi/src/utils/log"
+	"github.com/pixel2175/merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/utils/log"
 )
 
 func logModule(*state.State) any {

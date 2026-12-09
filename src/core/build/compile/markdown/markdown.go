@@ -6,8 +6,8 @@ import (
 	"os"
 	"regexp"
 
-	"merodi/src/core/build/compile/jinja"
-	"merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/build/compile/jinja"
+	"github.com/pixel2175/merodi/src/core/state"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"

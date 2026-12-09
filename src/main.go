@@ -2,10 +2,10 @@ package main
 
 import (
 	. "github.com/pixel2175/errs"
-	"merodi/src/core"
-	. "merodi/src/init"
-	"merodi/src/parser"
-	"merodi/src/utils/log"
+	"github.com/pixel2175/merodi/src/core"
+	. "github.com/pixel2175/merodi/src/init"
+	"github.com/pixel2175/merodi/src/parser"
+	"github.com/pixel2175/merodi/src/utils/log"
 	"os"
 )
 

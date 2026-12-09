@@ -2,11 +2,10 @@ package state
 
 import (
 	"fmt"
-	"merodi/src/config"
-	. "merodi/src/config"
-	"merodi/src/core/build/compile/jinja"
-	"merodi/src/parser"
-	"merodi/src/utils"
+	"github.com/pixel2175/merodi/src/config"
+	"github.com/pixel2175/merodi/src/core/build/compile/jinja"
+	"github.com/pixel2175/merodi/src/parser"
+	"github.com/pixel2175/merodi/src/utils"
 
 	. "github.com/pixel2175/errs"
 

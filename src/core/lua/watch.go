@@ -1,7 +1,7 @@
 package lua
 
 import (
-	"merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/state"
 )
 
 func watchModule(st *state.State) any {

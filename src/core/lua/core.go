@@ -3,9 +3,9 @@ package lua
 import (
 	"runtime/debug"
 
-	"merodi/src/config"
-	"merodi/src/core/state"
-	"merodi/src/utils"
+	"github.com/pixel2175/merodi/src/config"
+	"github.com/pixel2175/merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/utils"
 
 	glua "github.com/pixel2175/gopher-lua"
 )

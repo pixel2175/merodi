@@ -1,7 +1,7 @@
 package lua
 
 import (
-	"merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/state"
 
 	"github.com/yuin/goldmark/renderer/html"
 	"github.com/yuin/goldmark/util"

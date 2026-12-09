@@ -2,9 +2,9 @@ package compile
 
 import (
 	. "github.com/pixel2175/errs"
-	. "merodi/src/core/build/compile/jinja"
-	. "merodi/src/core/build/compile/markdown"
-	"merodi/src/core/state"
+	. "github.com/pixel2175/merodi/src/core/build/compile/jinja"
+	. "github.com/pixel2175/merodi/src/core/build/compile/markdown"
+	"github.com/pixel2175/merodi/src/core/state"
 )
 
 type BuildMeta struct {

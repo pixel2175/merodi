@@ -1,8 +1,8 @@
 package lua
 
 import (
-	"merodi/src/core/build/compile/markdown/attrparser"
-	"merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/build/compile/markdown/attrparser"
+	"github.com/pixel2175/merodi/src/core/state"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/extension"

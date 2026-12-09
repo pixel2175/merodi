@@ -3,7 +3,7 @@ package project
 import (
 	"fmt"
 	. "github.com/pixel2175/errs"
-	"merodi/src/utils/path"
+	"github.com/pixel2175/merodi/src/utils/path"
 	"os"
 	"path/filepath"
 )

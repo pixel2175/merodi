@@ -3,8 +3,8 @@ package lua
 import (
 	"strings"
 
-	"merodi/src/core/build/compile"
-	"merodi/src/core/state"
+	"github.com/pixel2175/merodi/src/core/build/compile"
+	"github.com/pixel2175/merodi/src/core/state"
 
 	. "github.com/pixel2175/errs"
 )
