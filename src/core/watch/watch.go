@@ -15,12 +15,19 @@ import (
 )
 
 type Watcher struct {
-	State *state.State
+	State         *state.State
+	HttpIsWorking bool
 }
 
 func (self *Watcher) Run(state *state.State, opt *parser.Option) (err error) {
 	defer Catch(&err)
 	self.State = state
+
+	hs := state.Watch.HttpServer
+	if hs.Host != "" && hs.Port != "" {
+		self.HttpIsWorking = true
+		go self.StartHttpServer()
+	}
 
 	watcher := TryV(fsnotify.NewWatcher())
 	defer watcher.Close()
@@ -64,7 +71,10 @@ func (self *Watcher) Run(state *state.State, opt *parser.Option) (err error) {
 			}
 
 			lastEvents[event.Name] = now
-			TryE(state.RunHook("on_file_changed", event.Op.String(), event.Name))
+			TryE(state.RunHook("on_file_changed", event.Op.String(), event.Name, map[string]any{
+				"reload": self.Reload,
+				"open":   self.Open,
+			}))
 
 		case werr, ok := <-watcher.Errors:
 			if !ok {

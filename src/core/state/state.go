@@ -38,8 +38,13 @@ type Markdown struct {
 }
 
 type Watcher struct {
-	Add []string
-	Recursive []string
+	Add        []string
+	Recursive  []string
+	HttpServer struct {
+		Host   string
+		Port   string
+		Mounts map[string]string
+	}
 }
 
 func InitGlobals() State {
@@ -47,10 +52,19 @@ func InitGlobals() State {
 		ProjectDir: "",
 		Config:     config.Data{},
 		Jinja:      make(map[string]any),
-		Watch:      Watcher{},
-		Hooks:      make(map[string]*glua.LFunction),
-		Lua:        Lua{},
-		Action:     parser.Help,
+		Watch: Watcher{
+			HttpServer: struct {
+				Host   string
+				Port   string
+				Mounts map[string]string
+			}{
+				Mounts: make(map[string]string),
+			},
+		},
+
+		Hooks:  make(map[string]*glua.LFunction),
+		Lua:    Lua{},
+		Action: parser.Help,
 	}
 }
 
@@ -71,6 +85,23 @@ func (s *State) RunHook(stage string, args ...any) (err error) {
 			t := L.NewTable()
 			for k, p := range v {
 				t.RawSetString(k, glua.LString(*p))
+			}
+			luaArgs[i] = t
+		case map[string]any:
+			t := L.NewTable()
+			for k, val := range v {
+				switch f := val.(type) {
+				case func():
+					t.RawSetString(k, L.NewFunction(func(L *glua.LState) int {
+						f()
+						return 0
+					}))
+				case func(string):
+					t.RawSetString(k, L.NewFunction(func(L *glua.LState) int {
+						f(L.CheckString(1))
+						return 0
+					}))
+				}
 			}
 			luaArgs[i] = t
 		case string:

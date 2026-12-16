@@ -63,7 +63,7 @@ Without the `{% document %}` tag, Merodi writes only the converted HTML and no `
 - Tags for the document head: `document`, `meta`, `style`, `script`
 - Lua plugins to enable Markdown extensions, set template variables, run code at each build step and add your own commands
 - Draft and release builds with separate output folders
-- A `watch` command that runs your hooks when files change
+- A `watch` command that runs your hooks when files change, with an optional live reload server
 - One binary and one `config.toml`
 
 ## Where to go next

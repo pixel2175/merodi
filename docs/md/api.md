@@ -21,6 +21,8 @@ Everything lives in the global table `merodi`. Paths are relative to the project
 | `merodi.compile.*`                 | Convert Markdown from Lua                     |
 | `merodi.watch.add(path)`           | Watch another path                            |
 | `merodi.watch.add_recursive(path)` | Watch a folder and its subfolders             |
+| `merodi.watch.http(host, port)`    | Start the live reload server      |
+| `merodi.watch.http_mount(dir, route)` | Serve a folder at a route      |
 | `merodi.set_gc_percent(n)`         | Tune the Go garbage collector                 |
 | `merodi.enable.*`, `merodi.disable.*` | Markdown features and attribute filters    |
 
@@ -119,6 +121,26 @@ merodi.watch.add_recursive("src/md")
 - `add_recursive(path)` watches a folder and all its subfolders, including ones created later
 
 Without any `add` or `add_recursive` call, `watch` uses the `markdown` folder, without its subfolders. A path that does not exist is an error. See [Watching](hooks.html#watching).
+
+### Live reload server
+
+```lua
+merodi.watch.http("localhost", "8080")
+merodi.watch.http_mount("assets", "/assets")
+```
+
+`http(host, port)` makes `merodi watch` start a web server. Both arguments are strings and neither can be empty. The server serves `draft_dest` at `/`, even with `--release`.
+
+It adds a small script to every `.html` page it serves, and to its error pages. The script keeps a WebSocket open, so your hook can [reload the browser](hooks.html#live-reload). The files on disk are not changed. The path `/merodi_events` is used by the server.
+
+`http_mount(dir, route)` also serves the folder `dir` at `route`:
+
+- `dir` is relative to the project root
+- the route `/` serves `dir` instead of `draft_dest`
+- if two folders use the same route, only one of them is served
+- mounting the same folder again replaces its route
+
+A mounted folder is not watched. Add it with `add_recursive` if changes in it should call your hook.
 
 ## merodi.set_gc_percent
 

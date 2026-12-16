@@ -70,7 +70,7 @@ Call `merodi.abort` only inside a hook that belongs to a page.
 | `after_write`     | After the output file was written                 | `page`: `mdpath`, `htmlpath` |
 | `on_abort`        | After `merodi.abort()` skipped a page             | none             |
 | `on_start_watching` | When `merodi watch` starts                      | none             |
-| `on_file_changed` | When a watched file changes                       | `mode`, `path`   |
+| `on_file_changed` | When a watched file changes                       | `mode`, `path`, `server` |
 | any other name    | When you run `merodi hook <name> ...`             | the extra words  |
 
 Only one function can be registered per name. Registering a name again replaces the earlier function.
@@ -97,22 +97,38 @@ Each word after the hook name is passed to the function as a string. A name with
 merodi watch
 ```
 
-`merodi watch` watches the `markdown` folder, or the paths you add with `merodi.watch.add(path)` and `merodi.watch.add_recursive(path)` in `main.lua`. When something changes it calls `on_file_changed(mode, path)`. `mode` is the event: `CREATE`, `WRITE`, `REMOVE`, `RENAME` or `CHMOD`. Repeated events for the same file within 100 ms are ignored.
+`merodi watch` watches the `markdown` folder, or the paths you add with `merodi.watch.add(path)` and `merodi.watch.add_recursive(path)` in `main.lua`. When something changes it calls `on_file_changed(mode, path, server)`. `mode` is the event: `CREATE`, `WRITE`, `REMOVE`, `RENAME` or `CHMOD`. Repeated events for the same file within 100 ms are ignored.
 
 `add` does not include subfolders, and neither does the default `markdown` folder. `add_recursive` includes all subfolders, including ones created while watching.
 
-Merodi does not rebuild by itself on a change. Do that in the hook, for example by running `merodi build`:
+Merodi does not rebuild or reload by itself on a change. Do both in the hook.
+
+## Live reload
+
+Start the server with `merodi.watch.http`, then call `reload` after a successful build:
 
 ```lua
+merodi.watch.http("localhost", "8080")
 merodi.watch.add_recursive("src/md")
 merodi.watch.add_recursive("src/templates")
 
-merodi.hook("on_file_changed", function(mode, path)
-	if mode:find("WRITE") then
-		os.execute("merodi build")
+merodi.hook("on_file_changed", function(mode, path, server)
+	if mode:find("WRITE") and os.execute("merodi build") == 0 then
+		server.reload()
 	end
 end)
 ```
+
+Run `merodi watch` and open `http://localhost:8080`. The server does not build before it starts, so run `merodi build` once first.
+
+The third argument of the hook has two functions. Call them with a dot, not a colon:
+
+| Function           | What it does                                |
+|--------------------|---------------------------------------------|
+| `server.reload()`  | Reloads every open page                     |
+| `server.open(url)` | Sends every open page to `url`, for example `/about.html` |
+
+Without `merodi.watch.http`, both only print a warning.
 
 {% endraw %}
 {% include "foot.md" %}

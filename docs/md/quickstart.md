@@ -49,13 +49,7 @@ This is my first page.
 merodi build
 ```
 
-Merodi writes `build/draft/index.html`. Open it in a browser, or serve the folder with any static file server:
-
-```sh
-python3 -m http.server -d build/draft 8000
-```
-
-Merodi has no built-in web server.
+Merodi writes `build/draft/index.html`. Open it in a browser, or use the built-in [live reload server](hooks.html#live-reload) while you work.
 
 ## 4. Share a header
 

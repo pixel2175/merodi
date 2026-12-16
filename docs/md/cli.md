@@ -57,7 +57,7 @@ Builds every file under the `markdown` folder into `draft_dest`, or into `releas
 merodi watch
 ```
 
-Runs until you stop it with Ctrl-C. It calls the `on_start_watching` and `on_file_changed` hooks. In 0.5.2 it does not build by itself, your hook starts the build. See [Watching](hooks.html#watching).
+Runs until you stop it with Ctrl-C. It calls the `on_start_watching` and `on_file_changed` hooks. It does not build by itself, your hook starts the build. With `merodi.watch.http` it also starts a [live reload server](hooks.html#live-reload). See [Watching](hooks.html#watching).
 
 ## clean
 

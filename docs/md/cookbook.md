@@ -88,22 +88,34 @@ merodi.jinja.set("built", os.date("%Y-%m-%d"))
 Built on {{ built }}.
 ```
 
-## Rebuild when files change
+## Rebuild and reload when files change
 
-`watch` calls your hook and you run the build:
+`watch` calls your hook, you run the build and reload the browser:
 
 ```lua
+merodi.watch.http("localhost", "8080")
 merodi.watch.add_recursive("src/md")
 merodi.watch.add_recursive("src/templates")
 
-merodi.hook("on_file_changed", function(mode, path)
-	if mode:find("WRITE") then
-		os.execute("merodi build")
+merodi.hook("on_file_changed", function(mode, path, server)
+	if mode:find("WRITE") and os.execute("merodi build") == 0 then
+		server.reload()
 	end
 end)
 ```
 
-Run `merodi watch` in one terminal. `add_recursive` also watches the subfolders.
+Run `merodi build` once, then `merodi watch`, and open `http://localhost:8080`. See [Live reload](hooks.html#live-reload).
+
+## Serve a folder without copying it
+
+Serve `assets/` at `/assets/` while you work, and reload when it changes:
+
+```lua
+merodi.watch.http_mount("assets", "/assets")
+merodi.watch.add_recursive("assets")
+```
+
+Add these to the recipe above. The mount only applies to the live reload server, so copy the folder yourself when you deploy.
 
 ## Deploy with your own command
 
