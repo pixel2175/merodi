@@ -20,6 +20,7 @@ func jinjaModule(st *state.State) any {
 			return st.Jinja[key]
 		},
 		"set": func(key string, value any) {
+			required("key", key)
 			delete(funcs, key)
 			if value == nil {
 				delete(st.Jinja, key)
