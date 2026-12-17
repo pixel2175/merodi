@@ -147,6 +147,9 @@ func bind(L *glua.LState, fn reflect.Value) *glua.LFunction {
 		if ft.NumIn() > 0 && ft.In(0) == stateType {
 			in = append(in, reflect.ValueOf(L))
 		}
+		if want := ft.NumIn() - len(in); L.GetTop() > want {
+			TryE(fmt.Errorf("too many arguments: expected %d, got %d", want, L.GetTop()))
+		}
 		for n := 1; len(in) < ft.NumIn(); n++ {
 			in = append(in, argument(L, n, ft.In(len(in))))
 		}
