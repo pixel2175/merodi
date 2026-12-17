@@ -25,7 +25,7 @@ var (
 const reloadScript = `
 <script>
 (function connect() {
-    const scheme = location.protocol === "https:" ? "wss:
+    const scheme = location.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(scheme + location.host + "/merodi_events");
     ws.onmessage = ({ data }) => {
         if (data === "reload") location.reload();
