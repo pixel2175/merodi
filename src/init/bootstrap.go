@@ -13,7 +13,7 @@ import (
 	. "github.com/pixel2175/errs"
 )
 
-//go:embed bootstrap
+//go:embed all:bootstrap
 var bootstrapFS embed.FS
 
 func (init *Init) CreateDirectories(tree config.Tree) (err error) {

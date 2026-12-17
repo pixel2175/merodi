@@ -1,11 +1,7 @@
-{% set page_title = "Cookbook - Merodi" %}
-{% set description = "Short, working recipes for common Merodi tasks." %}
-{% include "head.md" %}
-{% raw %}
-
 # Cookbook
 
-Small recipes for common tasks. Copy them into `src/plugins/main.lua` and your templates.
+Small recipes for common tasks.
+Copy them into `src/plugins/main.lua` and your templates.
 
 ## Shared head
 
@@ -46,7 +42,8 @@ merodi.hook("before_read", function(page)
 end)
 ```
 
-`src/templates/menu.md` is a plain Markdown list. The current page is bold instead of a link:
+`src/templates/menu.md` is a plain Markdown list.
+The current page is bold instead of a link:
 
 ```jinja
 {%- for p in pages %}
@@ -54,11 +51,13 @@ end)
 {%- endfor %}
 ```
 
-Add `{% include "menu.md" %}` where the menu should appear. The `-` in `{%-` removes the blank lines the loop would leave, so the list stays one tight list.
+Add `{% include "menu.md" %}` where the menu should appear.
+The `-` in `{%-` removes the blank lines the loop would leave, so the list stays one tight list.
 
 ## Add a charset meta tag
 
-The `meta` tag writes only `name` and `content`, so it cannot make `<meta charset>`. Add it to the finished page instead:
+The `meta` tag writes only `name` and `content`, so it cannot make `<meta charset>`.
+Add it to the finished page instead:
 
 ```lua
 merodi.hook("doc_content", function(page)
@@ -68,7 +67,8 @@ end)
 
 ## Skip drafts in a release build
 
-Keep unfinished pages in `src/md/drafts/`. They build in draft mode and are skipped in release mode:
+Keep unfinished pages in `src/md/drafts/`.
+They build in draft mode and are skipped in release mode:
 
 ```lua
 merodi.hook("before_read", function(page)
@@ -104,7 +104,8 @@ merodi.hook("on_file_changed", function(mode, path, server)
 end)
 ```
 
-Run `merodi build` once, then `merodi watch`, and open `http://localhost:8080`. See [Live reload](hooks.html#live-reload).
+Run `merodi build` once, then `merodi watch`, and open `http://localhost:8080`.
+See [Live reload](hooks.html#live-reload).
 
 ## Serve a folder without copying it
 
@@ -115,7 +116,8 @@ merodi.watch.http_mount("assets", "/assets")
 merodi.watch.add_recursive("assets")
 ```
 
-Add these to the recipe above. The mount only applies to the live reload server, so copy the folder yourself when you deploy.
+Add these to the recipe above.
+The mount only applies to the live reload server, so copy the folder yourself when you deploy.
 
 ## Deploy with your own command
 
@@ -148,6 +150,3 @@ merodi.enable.GFM()
 local html = merodi.compile.mdtohtml("| a | b |\n|---|---|\n| 1 | 2 |")
 merodi.log.info(html)
 ```
-
-{% endraw %}
-{% include "foot.md" %}

@@ -1,11 +1,8 @@
-{% set page_title = "Merodi - Markdown static site generator" %}
-{% set description = "Merodi is a Markdown-based static site generator written in Go, with Jinja templates and Lua plugins." %}
-{% include "head.md" %}
-{% raw %}
-
 # Merodi
 
-Merodi is a static site generator written in Go. You write pages in Markdown, use Jinja for includes, variables and macros, and extend the build with Lua plugins. The result is a folder of plain HTML files.
+Merodi is a static site generator written in Go.
+You write pages in Markdown, use Jinja for includes, variables and macros, and extend the build with Lua plugins.
+The result is a folder of plain HTML files.
 {.lead}
 
 > Merodi is pre-1.0 and under active development. Commands, configuration and template behavior may change. These docs describe version 0.5.2.
@@ -23,7 +20,8 @@ src/md/page.md
 build/draft/page.html
 ```
 
-Lua plugins can hook into every step. Files that are not Markdown, such as CSS and images, are copied as they are.
+Lua plugins can hook into every step.
+Files that are not Markdown, such as CSS and images, are copied as they are.
 
 ## A page
 
@@ -54,7 +52,8 @@ It builds to:
 </html>
 ```
 
-Without the `{% document %}` tag, Merodi writes only the converted HTML and no `<html>` wrapper. That is useful for fragments.
+Without the `{% document %}` tag, Merodi writes only the converted HTML and no `<html>` wrapper.
+That is useful for fragments.
 
 ## What you get
 
@@ -76,6 +75,3 @@ Without the `{% document %}` tag, Merodi writes only the converted HTML and no `
 - Copy a solution from the [cookbook](cookbook.html)
 
 Source code: [github.com/pixel2175/merodi](https://github.com/pixel2175/merodi)
-
-{% endraw %}
-{% include "foot.md" %}

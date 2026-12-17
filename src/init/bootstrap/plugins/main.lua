@@ -1,7 +1,7 @@
 -- Plugins
-merodi.enable.GFM()            
-merodi.enable.AutoHeadingID()  
-merodi.enable.HTMLAttr()       
+merodi.enable.GFM()
+merodi.enable.AutoHeadingID()
+merodi.enable.HTMLAttr()
 
 -- Build
 if merodi.action() == "build" then
@@ -11,9 +11,7 @@ if merodi.action() == "build" then
 	merodi.hook("before_read", function(page)
 		merodi.log.info("Building: " .. page.mdpath)
 	end)
-
 end
-
 
 -- Watch
 merodi.watch.add("src/md")

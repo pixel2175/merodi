@@ -1,15 +1,12 @@
-{% set page_title = "Templates - Merodi" %}
-{% set description = "Jinja templates in Merodi and the document, meta, style and script tags." %}
-{% include "head.md" %}
-{% raw %}
-
 # Templates
 
 Templates use Jinja2 syntax: variables, `if`, `for`, filters, macros, `include`, `import`, `extends`.
 
 ## Jinja runs first
 
-For each page, Merodi first treats the whole Markdown file as a Jinja template. The text that comes out is then converted from Markdown to HTML. So Jinja can generate Markdown or HTML, and your templates are plain Markdown or HTML fragments, not complete HTML layouts.
+For each page, Merodi first treats the whole Markdown file as a Jinja template.
+The text that comes out is then converted from Markdown to HTML.
+So Jinja can generate Markdown or HTML, and your templates are plain Markdown or HTML fragments, not complete HTML layouts.
 
 ```jinja
 {% for name in ["one", "two", "three"] %}
@@ -17,7 +14,8 @@ For each page, Merodi first treats the whole Markdown file as a Jinja template. 
 {% endfor %}
 ```
 
-That produces a three-item list. The Markdown step then sees an ordinary list.
+That produces a three-item list.
+The Markdown step then sees an ordinary list.
 
 ## Variables
 
@@ -39,7 +37,8 @@ merodi.jinja.set("links", { { title = "Home", url = "index.html" } })
 {% for l in links %}[{{ l.title }}]({{ l.url }}) {% endfor %}
 ```
 
-Strings, numbers, booleans and Lua tables work. A Lua list becomes a Jinja list and any other table becomes a mapping.
+Strings, numbers, booleans and Lua tables work.
+A Lua list becomes a Jinja list and any other table becomes a mapping.
 
 ## The templates folder
 
@@ -49,9 +48,10 @@ Files in the `templates` folder are found by name from `include`, `import` and `
 {% include "header.md" %}
 ```
 
-An included file sees the variables set before the `include`. That is how this site passes the page title to its shared head.
+An included file sees the variables set before the `include`.
 
-Macros work the same way. In `templates/macros.md`:
+Macros work the same way.
+In `templates/macros.md`:
 
 ```jinja
 {% macro note(text) %}> **Note:** {{ text }}{% endmacro %}
@@ -63,7 +63,6 @@ In a page:
 {% import "macros.md" as m %}
 {{ m.note("Careful.") }}
 ```
-
 
 ## Document tags
 
@@ -120,7 +119,8 @@ Fenced code blocks and `inline code` in a page are never run as Jinja, so templa
 {% document title="x" %}
 ```
 
-Indented code blocks, included template files and ordinary text are still run. To show template syntax in those places, wrap it in a `raw` block.
+Indented code blocks, included template files and ordinary text are still run.
+To show template syntax in those places, wrap it in a `raw` block.
 
 ## Errors
 
@@ -131,6 +131,3 @@ Template errors stop the build and name the line:
 - Line=1, Column=4
 - ControlStructure 'bogus' not found (or beginning not provided)
 ```
-
-{% endraw %}
-{% include "foot.md" %}

@@ -1,17 +1,16 @@
-{% set page_title = "Writing pages - Merodi" %}
-{% set description = "Markdown in Merodi: extensions, attributes and static files." %}
-{% include "head.md" %}
-{% raw %}
-
 # Writing pages
 
-Pages are Markdown files in your `markdown` folder. Merodi converts them to HTML using the CommonMark standard.
+Pages are Markdown files in your `markdown` folder.
+Merodi converts them to HTML using the CommonMark standard.
 
 ## What is on by default
 
-Standard CommonMark works with no setup: headings, paragraphs, lists, links, emphasis, code, block quotes. Raw HTML is passed through unchanged, so you can mix HTML into Markdown.
+Standard CommonMark works with no setup: headings, paragraphs, lists, links, emphasis, code, block quotes.
+Raw HTML is passed through unchanged, so you can mix HTML into Markdown.
 
-Everything else is off until a plugin turns it on. For example, without any plugin a pipe table is just text, and headings get no `id`. Turn things on in `src/plugins/main.lua`:
+Everything else is off until a plugin turns it on.
+For example, without any plugin a pipe table is just text, and headings get no `id`.
+Turn things on in `src/plugins/main.lua`:
 
 ```lua
 merodi.enable.GFM()
@@ -47,11 +46,14 @@ A heading `## Build and install` gets `id="build-and-install"`, so you can link 
 
 ## Core parsers
 
-These are the CommonMark parts. They are active by default, so you do not need to enable them: `SetextHeading`, `ThematicBreak`, `List`, `ListItem`, `CodeBlock`, `ATXHeading`, `FencedCodeBlock`, `Blockquote`, `HTMLBlock`, `Paragraph`, `CodeSpan`, `Link`, `AutoLink`, `RawHTML`, `Emphasis`. They exist as `merodi.enable.<Name>()` calls too.
+These are the CommonMark parts.
+They are active by default, so you do not need to enable them: `SetextHeading`, `ThematicBreak`, `List`, `ListItem`, `CodeBlock`, `ATXHeading`, `FencedCodeBlock`, `Blockquote`, `HTMLBlock`, `Paragraph`, `CodeSpan`, `Link`, `AutoLink`, `RawHTML`, `Emphasis`.
+They exist as `merodi.enable.<Name>()` calls too.
 
 ## Attributes
 
-With `merodi.enable.HTMLAttr()` you can put classes, ids and other attributes on a block. Write them in braces on their own line, right after the block:
+With `merodi.enable.HTMLAttr()` you can put classes, ids and other attributes on a block.
+Write them in braces on their own line, right after the block:
 
 ```markdown
 ## Install
@@ -87,7 +89,10 @@ Rules:
 
 ### Which attributes are kept
 
-Merodi only writes attributes it knows. Classes, `id`, `style`, `title`, `data-*` and similar global ones are kept. Unknown ones such as `foo="bar"` and event handlers such as `onclick` are dropped. To allow everything, disable the filter in a plugin:
+Merodi only writes attributes it knows.
+Classes, `id`, `style`, `title`, `data-*` and similar global ones are kept.
+Unknown ones such as `foo="bar"` and event handlers such as `onclick` are dropped.
+To allow everything, disable the filter in a plugin:
 
 ```lua
 merodi.disable.GlobalAttribute()      -- every element
@@ -98,21 +103,22 @@ The full list is in the [Lua API](api.html#disable).
 
 ## Static files
 
-Anything that is not a `.md` file is copied as it is: stylesheets, images, fonts, scripts, a `CNAME` file. Keep them next to your pages, for example in `src/md/static/`, and refer to them with relative links.
+Anything that is not a `.md` file is copied as it is: stylesheets, images, fonts, scripts, a `CNAME` file.
+Keep them next to your pages, for example in `src/md/static/`, and refer to them with relative links.
 
 ## Pages and fragments
 
-A page with a `{% document %}` tag becomes a full HTML document. A page without one is written as a bare fragment. See [Templates](templates.html).
+A page with a `{% document %}` tag becomes a full HTML document.
+A page without one is written as a bare fragment.
+See [Templates](templates.html).
 
 ## Jinja inside Markdown
 
-Jinja runs before Markdown, so `{{ ... }}`, `{% ... %}` and `{# ... #}` in your text are read by Jinja. Fenced code blocks and `inline code` are the exception and are shown as written:
+Jinja runs before Markdown, so `{{ ... }}`, `{% ... %}` and `{# ... #}` in your text are read by Jinja.
+Fenced code blocks and `inline code` are the exception and are shown as written:
 
 ```jinja
 Use {{ name }} to print a variable.
 ```
 
 To show template syntax outside code, wrap it in a `raw` block.
-
-{% endraw %}
-{% include "foot.md" %}

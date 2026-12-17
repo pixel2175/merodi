@@ -1,11 +1,7 @@
-{% set page_title = "Lua API - Merodi" %}
-{% set description = "Reference for every function in the merodi Lua table." %}
-{% include "head.md" %}
-{% raw %}
-
 # Lua API
 
-Everything lives in the global table `merodi`. Paths are relative to the project root unless noted.
+Everything lives in the global table `merodi`.
+Paths are relative to the project root unless noted.
 
 ## Overview
 
@@ -20,10 +16,10 @@ Everything lives in the global table `merodi`. Paths are relative to the project
 | `merodi.log.*`                     | Print messages                                |
 | `merodi.compile.*`                 | Convert Markdown from Lua                     |
 | `merodi.watch.add(path)`           | Watch another path                            |
-| `merodi.watch.add_recursive(path)` | Watch a folder and its subfolders             |
+| `merodi.watch.add_recursive(dir)` | Watch a folder and its subfolders             |
 | `merodi.watch.http(host, port)`    | Start the live reload server      |
 | `merodi.watch.http_mount(dir, route)` | Serve a folder at a route      |
-| `merodi.set_gc_percent(n)`         | Tune the Go garbage collector                 |
+| `merodi.set_gc_percent(percent)`         | Tune the Go garbage collector                 |
 | `merodi.enable.*`, `merodi.disable.*` | Markdown features and attribute filters    |
 
 ## merodi.action
@@ -32,7 +28,8 @@ Everything lives in the global table `merodi`. Paths are relative to the project
 merodi.action()   -- "build", "watch" or "hook"
 ```
 
-Returns the command that is running. Plugins are not loaded for `init` and `clean`, so those never show up.
+Returns the command that is running.
+Plugins are not loaded for `init` and `clean`, so those never show up.
 
 ## merodi.hook
 
@@ -40,7 +37,9 @@ Returns the command that is running. Plugins are not loaded for `init` and `clea
 merodi.hook(name, function(...) end)
 ```
 
-Registers `fn` for the hook `name`. One function per name: a second call with the same name replaces the first. Hook names and arguments are listed in [Build and hooks](hooks.html#all-hooks).
+Registers `fn` for the hook `name`.
+One function per name: a second call with the same name replaces the first.
+Hook names and arguments are listed in [Build and hooks](hooks.html#all-hooks).
 
 ## merodi.abort
 
@@ -48,7 +47,9 @@ Registers `fn` for the hook `name`. One function per name: a second call with th
 merodi.abort()
 ```
 
-Stops the current page. Nothing is written for it, the `on_abort` hook runs, and the build continues with the next file. Use it inside a hook only.
+Stops the current page.
+Nothing is written for it, the `on_abort` hook runs, and the build continues with the next file.
+Use it inside a hook only.
 
 ## merodi.build_mode
 
@@ -56,7 +57,8 @@ Stops the current page. Nothing is written for it, the `on_abort` hook runs, and
 merodi.build_mode()
 ```
 
-Returns `"release"` for `--release`, `"Draft"` otherwise. `"Draft"` has a capital D, so compare against `"release"` and treat everything else as draft.
+Returns `"release"` for `--release`, `"Draft"` otherwise.
+`"Draft"` has a capital D, so compare against `"release"` and treat everything else as draft.
 
 The content and paths of the current page are passed to the [hooks](hooks.html#all-hooks).
 
@@ -69,7 +71,12 @@ merodi.jinja.set("key", value)
 merodi.jinja.get("key")
 ```
 
-`set` takes a string, number, boolean or table. A Lua list becomes a Jinja list, any other table a mapping. `set(key, nil)` removes the key. Functions and self-referencing tables are an error. Use it as `{{ key }}` in pages.
+`set` takes a string, number, boolean, table or function.
+A Lua list becomes a Jinja list, any other table a mapping.
+`set(key, nil)` removes the key.
+A function can be called from templates; it must return a value and takes no keyword arguments.
+Self-referencing tables are an error.
+Use it as `{{ key }}` in pages.
 
 `get` returns a copy of the value, or `nil` for a missing key.
 
@@ -98,7 +105,8 @@ Read-only values from `config.toml`.
 
 ## merodi.compile
 
-Convert Markdown without writing a file. The extensions you enabled apply.
+Convert Markdown without writing a file.
+The extensions you enabled apply.
 
 ```lua
 merodi.compile.convert("# Hello\nSome **markdown**")
@@ -108,7 +116,8 @@ merodi.compile.mdtohtml("# Hello\nSome **markdown**")
 - `convert(markdown)` runs Jinja, then Markdown, and returns the HTML
 - `mdtohtml(markdown)` runs Markdown only, with no Jinja, and returns the HTML
 
-Neither wraps the result in a full document. Trailing newlines are removed.
+Neither wraps the result in a full document.
+Trailing newlines are removed.
 
 ## merodi.watch
 
@@ -118,9 +127,11 @@ merodi.watch.add_recursive("src/md")
 ```
 
 - `add(path)` watches a file, or a folder without its subfolders
-- `add_recursive(path)` watches a folder and all its subfolders, including ones created later
+- `add_recursive(dir)` watches a folder and all its subfolders, including ones created later
 
-Without any `add` or `add_recursive` call, `watch` uses the `markdown` folder, without its subfolders. A path that does not exist is an error. See [Watching](hooks.html#watching).
+Without any `add` or `add_recursive` call, `watch` uses the `markdown` folder, without its subfolders.
+A path that does not exist is an error.
+See [Watching](hooks.html#watching).
 
 ### Live reload server
 
@@ -129,9 +140,14 @@ merodi.watch.http("localhost", "8080")
 merodi.watch.http_mount("assets", "/assets")
 ```
 
-`http(host, port)` makes `merodi watch` start a web server. Both arguments are strings and neither can be empty. The server serves `draft_dest` at `/`, even with `--release`.
+`http(host, port)` makes `merodi watch` start a web server.
+Both arguments are strings and neither can be empty.
+The server serves `draft_dest` at `/`, even with `--release`.
 
-It adds a small script to every `.html` page it serves, and to its error pages. The script keeps a WebSocket open, so your hook can [reload the browser](hooks.html#live-reload). The files on disk are not changed. The path `/merodi_events` is used by the server.
+It adds a small script to every `.html` page it serves, and to its error pages.
+The script keeps a WebSocket open, so your hook can [reload the browser](hooks.html#live-reload).
+The files on disk are not changed.
+The path `/merodi_events` is used by the server.
 
 `http_mount(dir, route)` also serves the folder `dir` at `route`:
 
@@ -140,7 +156,8 @@ It adds a small script to every `.html` page it serves, and to its error pages. 
 - if two folders use the same route, only one of them is served
 - mounting the same folder again replaces its route
 
-A mounted folder is not watched. Add it with `add_recursive` if changes in it should call your hook.
+A mounted folder is not watched.
+Add it with `add_recursive` if changes in it should call your hook.
 
 ## merodi.set_gc_percent
 
@@ -148,11 +165,16 @@ A mounted folder is not watched. Add it with `add_recursive` if changes in it sh
 merodi.set_gc_percent(200)
 ```
 
-Sets the Go garbage collector percentage. Merodi sets it to `400` by default. A lower value uses less memory but collects more often.
+Sets the Go garbage collector percentage.
+Merodi sets it to `400` by default.
+A lower value uses less memory but collects more often.
 
 ## merodi.enable
 
-Turns on a Markdown feature. Call the name as a function: `merodi.enable.GFM()`. An unknown name is an error. See [Writing pages](markdown.html) for what each does.
+Turns on a Markdown feature.
+Call the name as a function: `merodi.enable.GFM()`.
+An unknown name is an error.
+See [Writing pages](markdown.html) for what each does.
 
 Extensions:
 
@@ -168,7 +190,8 @@ Core parsers, already active by default:
 
 ## merodi.disable
 
-Switches off the attribute filter of an element, so any attribute written with `HTMLAttr` is kept for it. Call the name as a function: `merodi.disable.GlobalAttribute()`.
+Switches off the attribute filter of an element, so any attribute written with `HTMLAttr` is kept for it.
+Call the name as a function: `merodi.disable.GlobalAttribute()`.
 
 | Name                  | Element                         |
 |-----------------------|---------------------------------|
@@ -183,6 +206,3 @@ Switches off the attribute filter of an element, so any attribute written with `
 | `ListItemAttribute`   | list items                      |
 | `ParagraphAttribute`  | paragraphs                      |
 | `ThematicAttribute`   | thematic breaks (`---`)         |
-
-{% endraw %}
-{% include "foot.md" %}

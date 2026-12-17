@@ -1,11 +1,7 @@
-{% set page_title = "Build and hooks - Merodi" %}
-{% set description = "The build pipeline step by step and the hooks you can attach to it." %}
-{% include "head.md" %}
-{% raw %}
-
 # Build and hooks
 
-A hook is a Lua function that Merodi calls at a fixed point of the build. Register one with `merodi.hook(name, function)`.
+A hook is a Lua function that Merodi calls at a fixed point of the build.
+Register one with `merodi.hook(name, function)`.
 
 ## The pipeline
 
@@ -24,7 +20,8 @@ Files that are not Markdown are copied with no hooks.
 
 ## Changing a page
 
-Page hooks receive a table, here called `page`. Assign a string to one of its fields and Merodi reads it back when the hook returns.
+Page hooks receive a table, here called `page`.
+Assign a string to one of its fields and Merodi reads it back when the hook returns.
 
 - Change the Markdown before Jinja in `read_md`
 - Change the Markdown after Jinja in `apply_doc_jinja`
@@ -38,11 +35,15 @@ end)
 
 ## Paths
 
-`page.mdpath` is the absolute path of the source file. `page.htmlpath` is the absolute path of the output file. Change the output by assigning `page.htmlpath` in `apply_doc_jinja`, `doc_content` or `before_write`. Missing folders are created.
+`page.mdpath` is the absolute path of the source file.
+`page.htmlpath` is the absolute path of the output file.
+Change the output by assigning `page.htmlpath` in `apply_doc_jinja`, `doc_content` or `before_write`.
+Missing folders are created.
 
 ## Skipping a page
 
-`merodi.abort()` stops the current page. Nothing is written for it, `on_abort` runs, and the build goes on with the next file.
+`merodi.abort()` stops the current page.
+Nothing is written for it, `on_abort` runs, and the build goes on with the next file.
 
 ```lua
 merodi.hook("before_read", function(page)
@@ -73,7 +74,8 @@ Call `merodi.abort` only inside a hook that belongs to a page.
 | `on_file_changed` | When a watched file changes                       | `mode`, `path`, `server` |
 | any other name    | When you run `merodi hook <name> ...`             | the extra words  |
 
-Only one function can be registered per name. Registering a name again replaces the earlier function.
+Only one function can be registered per name.
+Registering a name again replaces the earlier function.
 
 ## Custom commands
 
@@ -89,7 +91,8 @@ end)
 merodi hook deploy me@example.com:/var/www/site
 ```
 
-Each word after the hook name is passed to the function as a string. A name with no registered function does nothing.
+Each word after the hook name is passed to the function as a string.
+A name with no registered function does nothing.
 
 ## Watching
 
@@ -97,11 +100,16 @@ Each word after the hook name is passed to the function as a string. A name with
 merodi watch
 ```
 
-`merodi watch` watches the `markdown` folder, or the paths you add with `merodi.watch.add(path)` and `merodi.watch.add_recursive(path)` in `main.lua`. When something changes it calls `on_file_changed(mode, path, server)`. `mode` is the event: `CREATE`, `WRITE`, `REMOVE`, `RENAME` or `CHMOD`. Repeated events for the same file within 100 ms are ignored.
+`merodi watch` watches the `markdown` folder, or the paths you add with `merodi.watch.add(path)` and `merodi.watch.add_recursive(path)` in `main.lua`.
+When something changes it calls `on_file_changed(mode, path, server)`.
+`mode` is the event: `CREATE`, `WRITE`, `REMOVE`, `RENAME` or `CHMOD`.
+Repeated events for the same file within 100 ms are ignored.
 
-`add` does not include subfolders, and neither does the default `markdown` folder. `add_recursive` includes all subfolders, including ones created while watching.
+`add` does not include subfolders, and neither does the default `markdown` folder.
+`add_recursive` includes all subfolders, including ones created while watching.
 
-Merodi does not rebuild or reload by itself on a change. Do both in the hook.
+Merodi does not rebuild or reload by itself on a change.
+Do both in the hook.
 
 ## Live reload
 
@@ -119,9 +127,11 @@ merodi.hook("on_file_changed", function(mode, path, server)
 end)
 ```
 
-Run `merodi watch` and open `http://localhost:8080`. The server does not build before it starts, so run `merodi build` once first.
+Run `merodi watch` and open `http://localhost:8080`.
+The server does not build before it starts, so run `merodi build` once first.
 
-The third argument of the hook has two functions. Call them with a dot, not a colon:
+The third argument of the hook has two functions.
+Call them with a dot, not a colon:
 
 | Function           | What it does                                |
 |--------------------|---------------------------------------------|
@@ -129,6 +139,3 @@ The third argument of the hook has two functions. Call them with a dot, not a co
 | `server.open(url)` | Sends every open page to `url`, for example `/about.html` |
 
 Without `merodi.watch.http`, both only print a warning.
-
-{% endraw %}
-{% include "foot.md" %}

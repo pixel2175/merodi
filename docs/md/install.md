@@ -1,11 +1,7 @@
-{% set page_title = "Install - Merodi" %}
-{% set description = "Build and install Merodi from source." %}
-{% include "head.md" %}
-{% raw %}
-
 # Install
 
-Merodi is built from source. There are no prebuilt packages yet.
+Merodi is built from source.
+There are no prebuilt packages yet.
 
 ## Requirements
 
@@ -29,7 +25,9 @@ This writes the binary to `./merodi`.
 make install
 ```
 
-The binary is copied to `/usr/bin` when you run `make` as root, and to `~/.local/bin` otherwise. Make sure that folder is in your `PATH`. To install somewhere else:
+The binary is copied to `/usr/bin` when you run `make` as root, and to `~/.local/bin` otherwise.
+Make sure that folder is in your `PATH`.
+To install somewhere else:
 
 ```sh
 make install PREFIX=$HOME/bin
@@ -60,6 +58,3 @@ This prints `Merodi 0.5.2`, followed by ` (git: <commit>)` when you built from a
 ```sh
 make uninstall
 ```
-
-{% endraw %}
-{% include "foot.md" %}

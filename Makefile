@@ -17,7 +17,7 @@ build:
 install: build
 	@printf "\033[1;34m==>\033[0m Installing $(BINARY) to \033[1m$(PREFIX)\033[0m...\n"
 	@mkdir -p $(PREFIX)
-	@install -m 755 $(BINARY) $(TARGET)
+	@install -m 755 ./$(BINARY) $(TARGET)
 	@printf "\033[1;32m==>\033[0m Installed \033[1m$(TARGET)\033[0m\n"
 
 uninstall:
@@ -30,12 +30,12 @@ clean:
 	@rm -f $(BINARY)
 	@printf "\033[1;32m==>\033[0m Clean\n"
 
-docs:
+docs: build
 	@printf "\033[1;34m==>\033[0m Building documentation...\n"
-	@$(BINARY) -C docs build --release
+	@./$(BINARY) -C docs build --release
 	@printf "\033[1;32m==>\033[0m Documentation built\n"
 
 docs-clean:
 	@printf "\033[1;34m==>\033[0m Cleaning documentation...\n"
-	@$(BINARY) -C docs clean --release
+	@./$(BINARY) -C docs clean --release
 	@printf "\033[1;32m==>\033[0m Documentation cleaned\n"

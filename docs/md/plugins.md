@@ -1,17 +1,16 @@
-{% set page_title = "Plugins - Merodi" %}
-{% set description = "Extend Merodi with Lua plugins." %}
-{% include "head.md" %}
-{% raw %}
-
 # Plugins
 
-Plugins are Lua scripts. They run inside Merodi with a global table named `merodi`. A plugin can enable Markdown extensions, give templates variables, run code while pages build, and define your own commands.
+Plugins are Lua scripts.
+They run inside Merodi with a global table named `merodi`.
+A plugin can enable Markdown extensions, give templates variables, run code while pages build, and define your own commands.
 
 The language is Lua 5.1, with the standard libraries (`string`, `table`, `os`, `io`, `math`).
 
 ## main.lua
 
-The file `main.lua` in the plugins folder is the only file Merodi loads. It runs at the start of `build`, `watch` and `hook`. It does not run for `init` or `clean`.
+The file `main.lua` in the plugins folder is the only file Merodi loads.
+It runs at the start of `build`, `watch` and `hook`.
+It does not run for `init` or `clean`.
 
 A small `main.lua`:
 
@@ -29,7 +28,9 @@ merodi.hook("before_read", function(page)
 end)
 ```
 
-The code at the top level of `main.lua` runs once. Functions you pass to `merodi.hook` run later, at the stage you name. See [Build and hooks](hooks.html).
+The code at the top level of `main.lua` runs once.
+Functions you pass to `merodi.hook` run later, at the stage you name.
+See [Build and hooks](hooks.html).
 
 ## What a plugin can do
 
@@ -51,7 +52,8 @@ All of these are described in the [Lua API](api.html).
 
 ## Splitting a plugin into files
 
-`require` searches from the project root, not from the plugins folder. Add the plugins folder to `package.path` first:
+`require` searches from the project root, not from the plugins folder.
+Add the plugins folder to `package.path` first:
 
 ```lua
 package.path = "src/plugins/?.lua;" .. package.path
@@ -72,7 +74,5 @@ Calling `merodi.enable` or `merodi.disable` with a name that does not exist is a
 
 ## Keep plugins quick
 
-`main.lua` is loaded on every command, and hooks run once per page. Do heavy work only when you need it, for example behind `merodi.action()` or `merodi.build_mode()`.
-
-{% endraw %}
-{% include "foot.md" %}
+`main.lua` is loaded on every command, and hooks run once per page.
+Do heavy work only when you need it, for example behind `merodi.action()` or `merodi.build_mode()`.
