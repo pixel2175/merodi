@@ -170,11 +170,11 @@ func (inline) Parse(parent ast.Node, r text.Reader, pc parser.Context) ast.Node 
 		r.Advance(n)
 		return ast.NewTextSegment(text.NewSegment(pos, pos))
 	}
-	if line[0] == '{' {
+	line = bytes.TrimLeft(line, "\t ")
+	if len(line) > 0 && line[0] == '{' {
 		attrs, n, ok := attrsAt(line)
-		if ok && seg.Start > 0 && r.Source()[seg.Start-1] == ')' {
-			if last := parent.LastChild(); last != nil &&
-				(last.Kind() == ast.KindLink || last.Kind() == ast.KindImage) {
+		if ok && seg.Start > 0 && !isSpace(r.Source()[seg.Start-1]) {
+			if last := parent.LastChild(); attachable(last) {
 				add(last, attrs)
 				return eat(n)
 			}
@@ -244,7 +244,34 @@ func (inline) Parse(parent ast.Node, r text.Reader, pc parser.Context) ast.Node 
 
 type finish struct{}
 
-func (finish) Transform(doc *ast.Document, _ text.Reader, _ parser.Context) {
+func isSpace(b byte) bool { return b == ' ' || b == '\t' || b == '\n' || b == '\r' }
+
+func attachable(n ast.Node) bool {
+	if n == nil {
+		return false
+	}
+	switch n.Kind() {
+	case ast.KindLink, ast.KindImage, ast.KindAutoLink, ast.KindCodeSpan:
+		return true
+	}
+	return false
+}
+
+func lineTarget(prev ast.Node, src []byte) ast.Node {
+	if prev.Kind() != ast.KindParagraph || prev.Lines().Len() == 0 {
+		return prev
+	}
+	stop := prev.Lines().At(prev.Lines().Len() - 1).Stop
+	if stop < len(src) && (src[stop] == ' ' || src[stop] == '\t') {
+		return prev
+	}
+	if last := prev.LastChild(); attachable(last) {
+		return last
+	}
+	return prev
+}
+
+func (finish) Transform(doc *ast.Document, reader text.Reader, _ parser.Context) {
 	var ns []*node
 	_ = ast.Walk(doc, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
 		if v, ok := n.(*node); ok && entering {
@@ -257,7 +284,7 @@ func (finish) Transform(doc *ast.Document, _ text.Reader, _ parser.Context) {
 		switch n.kind {
 		case kindLine:
 			if prev := n.PreviousSibling(); prev != nil {
-				add(prev, n.attrs)
+				add(lineTarget(prev, reader.Source()), n.attrs)
 			}
 		case kindWrap:
 			for c := n.FirstChild(); c != nil; c = n.FirstChild() {

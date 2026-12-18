@@ -52,16 +52,16 @@ func (containerParser) Open(_ ast.Node, r text.Reader, _ parser.Context) (ast.No
 	if !containerTags[tag] {
 		return nil, parser.NoChildren
 	}
-	node := &container{tag: tag, colons: len(m[1]), tight: len(m[3]) > 0}
+	c := &container{tag: tag, colons: len(m[1]), tight: len(m[3]) > 0}
 	if len(m[4]) > 0 {
 		attrs, n, ok := attrsAt(m[4])
 		if !ok || n != len(m[4]) {
 			return nil, parser.NoChildren
 		}
-		add(node, attrs)
+		add(c, attrs)
 	}
 	r.AdvanceToEOL()
-	return node, parser.HasChildren
+	return c, parser.HasChildren
 }
 
 func (containerParser) Continue(n ast.Node, r text.Reader, _ parser.Context) parser.State {
@@ -82,8 +82,8 @@ func (containerParser) Close(n ast.Node, _ text.Reader, _ parser.Context) {
 	n.(*container).closed = true
 }
 
-func (containerParser) CanInterruptParagraph() bool                 { return true }
-func (containerParser) CanAcceptIndentedLine() bool                 { return false }
+func (containerParser) CanInterruptParagraph() bool { return true }
+func (containerParser) CanAcceptIndentedLine() bool { return false }
 
 func unwrapTight(doc *ast.Document) {
 	var ps []ast.Node
