@@ -18,9 +18,7 @@ type Page struct {
 }
 
 type Meta struct {
-	Name     string
-	Property string
-	Content  string
+	Attrs map[string]string
 }
 
 type Tag struct {
@@ -49,7 +47,7 @@ func parseArgs(args *parser.Parser, allowed map[string]bool) (exprs map[string]n
 		if key == nil {
 			TryE(args.Error("expected argument name", nil))
 		}
-		if !allowed[key.Val] {
+		if allowed != nil && !allowed[key.Val] {
 			TryE(args.Error(fmt.Sprintf("argument %q not exists", key.Val), key))
 		}
 		if args.Match(tokens.Assign) == nil {
@@ -78,17 +76,11 @@ func (self *JinjaEngine) parseDocument(p *parser.Parser, args *parser.Parser) (c
 
 func (self *JinjaEngine) parseMeta(p *parser.Parser, args *parser.Parser) (cs nodes.ControlStructure, err error) {
 	defer Catch(&err)
-	exprs := TryV(parseArgs(args, map[string]bool{"name": true, "property": true, "content": true}))
+	exprs := TryV(parseArgs(args, nil))
 	return &Tag{p.Current(), func(r *exec.Renderer) {
-		m := Meta{}
-		if e, ok := exprs["name"]; ok {
-			m.Name = r.Eval(e).String()
-		}
-		if e, ok := exprs["property"]; ok {
-			m.Property = r.Eval(e).String()
-		}
-		if e, ok := exprs["content"]; ok {
-			m.Content = r.Eval(e).String()
+		m := Meta{Attrs: map[string]string{}}
+		for k, e := range exprs {
+			m.Attrs[k] = r.Eval(e).String()
 		}
 		self.Page.Metas = append(self.Page.Metas, m)
 	}}, nil

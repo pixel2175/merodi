@@ -3,6 +3,7 @@ package markdown
 import (
 	"bytes"
 	"html"
+	"sort"
 	"os"
 	"regexp"
 
@@ -78,11 +79,16 @@ func (self *Markdown) writeHead(b *bytes.Buffer) {
 	b.WriteString("<meta charset=\"utf-8\">\n")
 	b.WriteString("<title>" + esc(self.Page.Title) + "</title>\n")
 	for _, m := range self.Page.Metas {
-		key, val := "name", m.Name
-		if m.Property != "" {
-			key, val = "property", m.Property
+		keys := make([]string, 0, len(m.Attrs))
+		for k := range m.Attrs {
+			keys = append(keys, k)
 		}
-		b.WriteString("<meta " + key + `="` + esc(val) + `" content="` + esc(m.Content) + `">` + "\n")
+		sort.Strings(keys)
+		b.WriteString("<meta")
+		for _, k := range keys {
+			b.WriteString(" " + k + `="` + esc(m.Attrs[k]) + `"`)
+		}
+		b.WriteString(">\n")
 	}
 	for _, s := range self.Page.Styles {
 		b.WriteString(`<link rel="stylesheet" href="` + esc(s) + `">` + "\n")
