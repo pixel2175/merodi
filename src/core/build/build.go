@@ -81,7 +81,6 @@ func (self *Build) Run(state *state.State, opt *parser.Option) (err error) {
 	self.InitCompile()
 
 	TryE(self.walkAndBuild())
-	TryE(self.prune())
 	if self.failed > 0 {
 		log.Die("%d page(s) failed to build", self.failed)
 

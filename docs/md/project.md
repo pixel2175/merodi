@@ -95,7 +95,6 @@ If a page fails, Merodi prints the error, builds the remaining pages, and exits 
 
 ## Removed pages
 
-Merodi records the files it builds in `.merodi/` (add it to your `.gitignore`).
 When a source is deleted, renamed or skipped with `merodi.abort()`, the next successful build removes its old output.
 Files that Merodi did not write are left alone.
 If you are upgrading, run `merodi clean` once to drop outputs from earlier versions.
