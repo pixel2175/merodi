@@ -1,6 +1,7 @@
 package lua
 
 import (
+	"os"
 	"github.com/pixel2175/merodi/src/core/state"
 )
 
@@ -14,6 +15,7 @@ var modules = map[string]module{
 	"jinja":   jinjaModule,
 	"log":     logModule,
 	"watch":   watchModule,
+	"args":    func(st *state.State) any {return os.Args},
 }
 
 func api(st *state.State) M {
