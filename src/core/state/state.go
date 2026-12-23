@@ -3,7 +3,6 @@ package state
 import (
 	"fmt"
 	"github.com/pixel2175/merodi/src/config"
-	"github.com/pixel2175/merodi/src/core/build/compile/jinja"
 	"github.com/pixel2175/merodi/src/parser"
 	"github.com/pixel2175/merodi/src/utils"
 
@@ -34,7 +33,6 @@ type Lua struct {
 type Markdown struct {
 	Extensions    []goldmark.Extender
 	ParsersOption []gparser.Option
-	Page          jinja.Page
 }
 
 type Watcher struct {

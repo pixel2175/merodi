@@ -54,5 +54,3 @@ func lock(L *glua.LState, t *glua.LTable, name string) {
 	}))
 	L.SetMetatable(t, meta)
 }
-
-

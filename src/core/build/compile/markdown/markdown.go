@@ -25,6 +25,7 @@ type headingIDs struct{ parser.IDs }
 type Markdown struct {
 	engine goldmark.Markdown
 	*state.Markdown
+	Page  jinja.Page
 }
 
 func (self *Markdown) Init() {
