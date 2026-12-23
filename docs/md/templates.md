@@ -71,7 +71,7 @@ Merodi adds four tags for the document head.
 | Tag                                        | Effect                                       |
 |--------------------------------------------|----------------------------------------------|
 | `{% document title="..." lang="..." %}`    | Make the page a complete HTML document       |
-| `{% meta name="..." content="..." %}`      | Add a `<meta name content>` to the head      |
+| `{% meta key="value" %}`                   | Add a `<meta name content>` to the head      |
 | `{% style "path.css" %}`                   | Add a `<link rel="stylesheet">`              |
 | `{% script "path.js" %}`                   | Add a `<script defer>`                       |
 

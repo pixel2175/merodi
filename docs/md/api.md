@@ -5,22 +5,23 @@ Paths are relative to the project root unless noted.
 
 ## Overview
 
-| Name                               | Purpose                                       |
-|------------------------------------|-----------------------------------------------|
-| `merodi.action()`                  | The running command                           |
-| `merodi.hook(name, fn)`            | Register a hook                               |
-| `merodi.abort()`                   | Skip the current page                         |
-| `merodi.build_mode()`              | The build mode                                |
-| `merodi.jinja.*`                   | Variables for templates                       |
-| `merodi.config.*`                  | Values from `config.toml`                     |
-| `merodi.log.*`                     | Print messages                                |
-| `merodi.compile.*`                 | Convert Markdown from Lua                     |
-| `merodi.watch.add(path)`           | Watch another path                            |
-| `merodi.watch.add_recursive(dir)` | Watch a folder and its subfolders             |
-| `merodi.watch.http(host, port)`    | Start the live reload server      |
-| `merodi.watch.http_mount(dir, route)` | Serve a folder at a route      |
+| Name                                     | Purpose                                       |
+|------------------------------------------|-----------------------------------------------|
+| `merodi.action()`                        | The running command                           |
+| `merodi.args()`                          | Return Merodi's CLI arguments.                |
+| `merodi.hook(name, fn)`                  | Register a hook                               |
+| `merodi.abort()`                         | Skip the current page                         |
+| `merodi.build_mode()`                    | The build mode                                |
+| `merodi.jinja.*`                         | Variables for templates                       |
+| `merodi.config.*`                        | Values from `config.toml`                     |
+| `merodi.log.*`                           | Print messages                                |
+| `merodi.compile.*`                       | Convert Markdown from Lua                     |
+| `merodi.watch.add(path)`                 | Watch another path                            |
+| `merodi.watch.add_recursive(dir)`        | Watch a folder and its subfolders             |
+| `merodi.watch.http(host, port)`          | Start the live reload server                  |
+| `merodi.watch.http_mount(dir, route)`    | Serve a folder at a route                     |
 | `merodi.set_gc_percent(percent)`         | Tune the Go garbage collector                 |
-| `merodi.enable.*`, `merodi.disable.*` | Markdown features and attribute filters    |
+| `merodi.enable.*`, `merodi.disable.*`    | Markdown features and attribute filters       |
 
 ## merodi.action
 
