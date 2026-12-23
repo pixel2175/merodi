@@ -2,7 +2,6 @@ package build
 
 import (
 	"errors"
-	"fmt"
 	"io/fs"
 	"github.com/pixel2175/merodi/src/core/build/compile"
 	"github.com/pixel2175/merodi/src/core/state"
@@ -21,14 +20,6 @@ type Build struct {
 	compile *compile.Compile
 	failed  int
 	written map[string]string
-}
-
-func (self *Build) claim(source, dest string) error {
-	if other, ok := self.written[dest]; ok {
-		return fmt.Errorf("%s and %s would both be written to %s", other, source, dest)
-	}
-	self.written[dest] = source
-	return nil
 }
 
 func (self *Build) InitCompile() {

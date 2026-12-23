@@ -1,10 +1,12 @@
 package build
 
 import (
-	. "github.com/pixel2175/errs"
+	"fmt"
 	"io/fs"
 	"path/filepath"
 	"strings"
+
+	. "github.com/pixel2175/errs"
 )
 
 func (build *Build) isSource(entry fs.DirEntry) bool {
@@ -24,4 +26,12 @@ func isIgnored(name string) bool {
 	}
 	return strings.HasPrefix(name, ".") || strings.HasSuffix(name, "~") ||
 		(strings.HasPrefix(name, "#") && strings.HasSuffix(name, "#"))
+}
+
+func (self *Build) claim(source, dest string) error {
+	if other, ok := self.written[dest]; ok {
+		return fmt.Errorf("%s and %s would both be written to %s", other, source, dest)
+	}
+	self.written[dest] = source
+	return nil
 }
