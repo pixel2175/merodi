@@ -20,4 +20,11 @@ docs for {{ site_version }}
 [Source on GitHub](https://github.com/pixel2175/merodi)
 {.ext}
 
+<br>
+
+![Stars](https://img.shields.io/github/stars/pixel2175/merodi?style=flat-square)
+![Commits](https://img.shields.io/github/commit-activity/t/pixel2175/merodi/main?style=flat-square)
+![License](https://img.shields.io/github/license/pixel2175/merodi?style=flat-square)
+![Language](https://img.shields.io/github/languages/top/pixel2175/merodi?style=flat-square)
+
 ::::
